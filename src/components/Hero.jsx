@@ -126,14 +126,14 @@ export default function Hero() {
         <div className="grid items-center gap-10 pb-14 lg:grid-cols-12 lg:gap-8 lg:pb-16">
           {/* Left Headline & Subtitle */}
           <div className="lg:col-span-7">
-            <h1 className="text-[clamp(28px,3.5vw,48px)] font-medium leading-[1.2] tracking-[-0.03em] text-[#131314]">
-              <span className="inline-flex items-center gap-2.5">
+            <h1 className="text-[clamp(24px,5.2vw,48px)] font-medium leading-[1.2] tracking-[-0.03em] text-[#131314]">
+              <span className="inline-flex flex-wrap items-center gap-2">
                 <span>Discover the joy of</span>
                 <img
                   src={logoImg}
                   alt=""
                   aria-hidden="true"
-                  className="inline-block h-8 w-8 object-contain sm:h-9 sm:w-9"
+                  className="inline-block h-7 w-7 object-contain sm:h-9 sm:w-9"
                 />
               </span>
               <br />

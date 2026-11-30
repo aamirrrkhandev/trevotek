@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import realEngineeringImg from '../assets/real-engineering-team.jpg'
 import serviceBackendImg from '../assets/service-backend.jpg'
 import serviceDesignSystemImg from '../assets/service-design-system.jpg'
@@ -120,8 +120,24 @@ const CASE_STUDIES = [
 export default function CaseStudies() {
   const [startIndex, setStartIndex] = useState(0)
   const [selected, setSelected] = useState(null)
+  const [visibleCount, setVisibleCount] = useState(() => {
+    if (typeof window === 'undefined') return 3
+    if (window.innerWidth >= 1024) return 3
+    if (window.innerWidth >= 768) return 2
+    return 1
+  })
 
-  const maxStart = Math.max(0, CASE_STUDIES.length - 3)
+  useEffect(() => {
+    function updateCount() {
+      if (window.innerWidth >= 1024) setVisibleCount(3)
+      else if (window.innerWidth >= 768) setVisibleCount(2)
+      else setVisibleCount(1)
+    }
+    window.addEventListener('resize', updateCount)
+    return () => window.removeEventListener('resize', updateCount)
+  }, [])
+
+  const maxStart = Math.max(0, CASE_STUDIES.length - visibleCount)
   const safeStart = Math.min(startIndex, maxStart)
 
   function handlePrev() {
@@ -153,10 +169,10 @@ export default function CaseStudies() {
           </p>
         </div>
 
-        {/* 3-Column Slideable Viewport */}
+        {/* Responsive 1 / 2 / 3-Column Slideable Viewport */}
         <div className="overflow-hidden">
           <div
-            style={{ transform: `translateX(-${safeStart * (100 / 3)}%)` }}
+            style={{ transform: `translateX(-${safeStart * (100 / visibleCount)}%)` }}
             className="grid auto-cols-[100%] grid-flow-col gap-5 transition-transform duration-700 ease-out md:auto-cols-[calc((100%-20px)/2)] lg:auto-cols-[calc((100%-40px)/3)]"
           >
             {CASE_STUDIES.map((study) => (
@@ -216,12 +232,12 @@ export default function CaseStudies() {
                   </div>
                 </div>
 
-                {/* Hover Overlay: Centered Button Sliding Up from Bottom */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-black/70 via-black/30 to-transparent pb-7 pt-16 opacity-0 transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100">
+                {/* Hover Overlay on Desktop / Always Visible on Mobile */}
+                <div className="mt-6 flex justify-center lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:bg-gradient-to-t lg:from-black/70 lg:via-black/30 lg:to-transparent lg:pb-7 lg:pt-16 lg:opacity-0 lg:transition-opacity lg:duration-300 lg:group-hover:pointer-events-auto lg:group-hover:opacity-100">
                   <button
                     type="button"
                     onClick={() => setSelected(study)}
-                    className="inline-flex translate-y-6 cursor-pointer items-center gap-2 rounded-full bg-[#4B63D6] px-6 py-3 text-xs font-semibold text-white transition-all duration-300 group-hover:translate-y-0 hover:bg-[#5B73E8]"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#4B63D6] px-6 py-3 text-xs font-semibold text-white transition-all duration-300 hover:bg-[#5B73E8] lg:translate-y-6 lg:group-hover:translate-y-0"
                   >
                     <span>Read Full Case Study</span>
                     <span>↗</span>

@@ -7,10 +7,12 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-white font-sans text-[#16233F] antialiased selection:bg-[#4461A9]/15 selection:text-[#16233F];
+    overflow-x: clip;
   }
 }
 

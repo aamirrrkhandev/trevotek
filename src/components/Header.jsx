@@ -26,6 +26,7 @@ const NAV_LINKS = [
 export default function Header({ onNavigate, onOpenModal }) {
   const [servicesOpen, setServicesOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
   const closeTimerRef = useRef(null)
 
   function cancelClose() {
@@ -168,9 +169,35 @@ export default function Header({ onNavigate, onOpenModal }) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#E8EDF5] bg-white px-4 pb-6 pt-3 lg:hidden">
+        <div className="max-h-[calc(100vh-74px)] overflow-y-auto border-t border-[#E8EDF5] bg-white px-4 pb-6 pt-3 lg:hidden">
           <nav className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
+            <div>
+              <button
+                type="button"
+                onClick={() => setMobileServicesOpen((prev) => !prev)}
+                className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-[#16233F] hover:bg-[#F7F9FD]"
+              >
+                <span>Services</span>
+                <span className="text-xs text-[#5F6E8A]">
+                  {mobileServicesOpen ? '−' : '+'}
+                </span>
+              </button>
+              {mobileServicesOpen && (
+                <div className="mt-1 grid gap-1 pl-3 sm:grid-cols-2">
+                  {SERVICE_ROUTES.map((item) => (
+                    <a
+                      key={item.path}
+                      href={item.path}
+                      onClick={(e) => handleNavClick(e, item.path)}
+                      className="rounded-xl bg-[#F7F9FD] px-3 py-2 text-xs font-medium text-[#16233F]"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+            {NAV_LINKS.filter((l) => !l.hasDropdown).map((link) => (
               <a
                 key={link.label}
                 href={link.path}

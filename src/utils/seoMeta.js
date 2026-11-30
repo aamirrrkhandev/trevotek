@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { trackPageView } from './analytics'
 
 const BASE_URL = 'https://trevotek.com'
 
@@ -97,5 +98,6 @@ export function useDocumentMeta({ title, description, keywords = '', path = '/',
       '@graph': graph,
     })
     document.head.appendChild(script)
+    trackPageView(path, title)
   }, [title, description, keywords, path, service])
 }

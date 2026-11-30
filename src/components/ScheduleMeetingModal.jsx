@@ -74,7 +74,7 @@ export default function ScheduleMeetingModal({ open, onClose }) {
       onClick={onClose}
     >
       <div
-        className="grid w-full max-w-4xl overflow-hidden rounded-[28px] bg-white lg:grid-cols-12"
+        className="grid max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-[28px] bg-white lg:grid-cols-12"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Left Column: 30-Minute Discovery Call Breakdown */}

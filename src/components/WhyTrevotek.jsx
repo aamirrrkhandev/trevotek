@@ -75,7 +75,7 @@ export default function WhyTrevotek() {
           {GUARANTEES.map((item) => (
             <div
               key={item.title}
-              className="group relative flex min-h-[340px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl bg-white p-6 transition-all duration-300"
+              className="group relative flex min-h-[260px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl bg-white p-6 transition-all duration-300 sm:min-h-[320px]"
             >
               {/* Hover Background Image + Dark Scrim */}
               <img
