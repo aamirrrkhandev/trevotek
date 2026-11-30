@@ -101,6 +101,11 @@ export default function Footer({ onNavigate }) {
             </h3>
             <ul className="mt-4 space-y-2 text-sm text-[#5F6E8A]">
               <li>
+                <a href="/social-automation" onClick={(e) => handleNav(e, '/social-automation')} className="hover:text-[#4461A9]">
+                  Social AI Hub
+                </a>
+              </li>
+              <li>
                 <a href="/portfolio" onClick={(e) => handleNav(e, '/portfolio')} className="hover:text-[#4461A9]">
                   Case Studies &amp; Portfolio
                 </a>

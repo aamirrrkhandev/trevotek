@@ -17,6 +17,7 @@ const SERVICE_ROUTES = [
 
 const NAV_LINKS = [
   { label: 'Services', path: '/custom-software-development', hasDropdown: true },
+  { label: 'Social AI', path: '/social-automation' },
   { label: 'Portfolio', path: '/portfolio' },
   { label: 'Process', path: '/process' },
   { label: 'About', path: '/about-us' },

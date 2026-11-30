@@ -17,6 +17,7 @@ import { getServiceBySlug } from './data/servicesData'
 import { useDocumentMeta } from './utils/seoMeta'
 
 const CustomSoftwarePage = lazy(() => import('./pages/CustomSoftwarePage'))
+const SocialAutomationPage = lazy(() => import('./pages/SocialAutomationPage'))
 const SpecializedServicePage = lazy(() => import('./pages/SpecializedServicePage'))
 const ServiceDetailPage = lazy(() => import('./components/ServiceDetailPage'))
 
@@ -75,6 +76,11 @@ const PAGE_META = {
   '/life-at-inceptives': {
     title: 'Careers & Engineering Culture | TREVOTEK',
     description: 'Join our remote-first engineering teams in Dubai and worldwide.',
+  },
+  '/social-automation': {
+    title: 'Social Media AI & Monthly Subscription Dashboard | TREVOTEK',
+    description:
+      'Subscribe monthly to connect Facebook, Instagram & TikTok, generate AI images and ranking hashtags, and publish or schedule in 1 click.',
   },
 }
 
@@ -175,6 +181,9 @@ function App() {
     }
     if (pathname === '/life-at-inceptives') {
       return <CareersPage onOpenModal={() => setMeetingModalOpen(true)} />
+    }
+    if (pathname === '/social-automation') {
+      return <SocialAutomationPage />
     }
 
     return (
