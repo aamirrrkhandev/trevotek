@@ -2,7 +2,7 @@ export default function ProjectEstimator() {
   return (
     <section id="estimator" className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl bg-[#f5f7fa] p-6 sm:p-10">
+        <div className="rounded-2xl bg-[#f5f7fa] p-4 sm:p-10">
           <div className="mb-8 text-center">
             <p className="text-sm font-medium text-[#2b4eff]">
               Free audit &amp; estimate
@@ -18,9 +18,7 @@ export default function ProjectEstimator() {
 
           <iframe
             src="https://leads.trevotek.com/free-audit"
-            width="100%"
-            height="680"
-            style={{ border: 0, borderRadius: '12px' }}
+            className="block h-[1180px] w-full rounded-xl border-0 sm:h-[960px] md:h-[720px] lg:h-[680px]"
             title="TREVOTEK Free Audit"
             loading="lazy"
           />

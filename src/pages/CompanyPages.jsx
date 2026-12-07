@@ -12,12 +12,13 @@ export function PortfolioPage({ onOpenModal }) {
   return (
     <section className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 className="text-[clamp(30px,4vw,52px)] font-extrabold tracking-[-0.035em] text-[#16233F]">
-          Case Studies &amp; Portfolio
+        <p className="text-sm font-medium text-[#2b4eff]">Portfolio</p>
+        <h1 className="mt-2 text-[clamp(32px,4.2vw,52px)] font-medium tracking-[-0.03em] text-[#111827]">
+          Case studies &amp; shipped work
         </h1>
-        <p className="mt-3 max-w-2xl text-base text-[#5F6E8A]">
-          Enterprise transformations across Fintech, Healthcare, Logistics,
-          Shopify, WordPress, PHP, React, and Mobile Apps.
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#4b5565]">
+          Production software built across fintech, healthcare, logistics,
+          Shopify, WordPress, PHP, React, and mobile platforms.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-2">
@@ -26,10 +27,10 @@ export function PortfolioPage({ onOpenModal }) {
               key={cat}
               type="button"
               onClick={() => setFilter(cat)}
-              className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold ${
+              className={`h-9 cursor-pointer rounded-lg px-4 text-sm font-medium transition-colors duration-150 ${
                 filter === cat
-                  ? 'bg-[#4461A9] text-white'
-                  : 'bg-[#F7F9FD] text-[#5F6E8A] hover:bg-[#E8EDF5]'
+                  ? 'bg-[#111827] text-white'
+                  : 'bg-[#f5f7fa] text-[#4b5565] hover:bg-[#eceff4] hover:text-[#111827]'
               }`}
             >
               {cat}
@@ -37,26 +38,26 @@ export function PortfolioPage({ onOpenModal }) {
           ))}
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
-            <div key={item.id} className="flex flex-col justify-between rounded-[24px] bg-[#F7F9FD] p-6">
+            <div key={item.id} className="flex flex-col justify-between rounded-2xl bg-[#f5f7fa] p-6">
               <div>
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="h-44 w-full rounded-2xl object-cover"
+                  className="h-44 w-full rounded-xl object-cover"
                 />
-                <div className="mt-4 text-xs font-bold uppercase tracking-wider text-[#4461A9]">
+                <div className="mt-4 text-xs font-medium text-[#2b4eff]">
                   {item.category}
                 </div>
-                <h2 className="mt-1 text-xl font-bold text-[#16233F]">{item.title}</h2>
-                <p className="mt-1 text-xs text-[#5F6E8A]">{item.subtitle}</p>
-                <div className="mt-4 rounded-xl bg-white px-3.5 py-2 text-xs font-semibold text-[#16233F]">
+                <h2 className="mt-1 text-xl font-medium text-[#111827]">{item.title}</h2>
+                <p className="mt-1 text-xs text-[#6b7487]">{item.subtitle}</p>
+                <div className="mt-4 rounded-lg bg-white px-3.5 py-2 text-xs font-medium text-[#111827]">
                   {item.metrics}
                 </div>
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {item.stack.map((tech) => (
-                    <span key={tech} className="rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#5F6E8A]">
+                    <span key={tech} className="rounded-md bg-white px-2.5 py-1 text-[11px] text-[#4b5565]">
                       {tech}
                     </span>
                   ))}
@@ -65,9 +66,9 @@ export function PortfolioPage({ onOpenModal }) {
               <button
                 type="button"
                 onClick={onOpenModal}
-                className="mt-6 w-full cursor-pointer rounded-full bg-[#4461A9] py-2.5 text-xs font-semibold text-white hover:bg-[#365091]"
+                className="mt-6 h-10 w-full cursor-pointer rounded-lg bg-[#111827] text-xs font-medium text-white transition-colors duration-150 hover:bg-[#2b4eff]"
               >
-                Discuss Similar Project
+                Discuss a similar project
               </button>
             </div>
           ))}
@@ -81,20 +82,21 @@ export function ProcessPage() {
   return (
     <section className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 className="text-[clamp(30px,4vw,52px)] font-extrabold tracking-[-0.035em] text-[#16233F]">
-          Our Engineering Process
+        <p className="text-sm font-medium text-[#2b4eff]">Process</p>
+        <h1 className="mt-2 text-[clamp(32px,4.2vw,52px)] font-medium tracking-[-0.03em] text-[#111827]">
+          Our engineering process
         </h1>
-        <p className="mt-3 max-w-2xl text-base text-[#5F6E8A]">
-          Dual-track Agile sprints, continuous code reviews, automated QA, and
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#4b5565]">
+          Dual-track Agile sprints, structured code reviews, automated QA, and
           zero-downtime CI/CD deployment pipelines.
         </p>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PROCESS_PHASES.map((phase) => (
-            <div key={phase.step} className="rounded-[24px] bg-[#F7F9FD] p-7">
-              <div className="text-sm font-extrabold text-[#4461A9]">{phase.step}</div>
-              <h2 className="mt-3 text-xl font-bold text-[#16233F]">{phase.title}</h2>
-              <p className="mt-2 text-sm text-[#5F6E8A]">{phase.desc}</p>
+            <div key={phase.step} className="rounded-2xl bg-[#f5f7fa] p-7">
+              <div className="text-xs font-medium tabular-nums text-[#2b4eff]">{phase.step}</div>
+              <h2 className="mt-3 text-lg font-medium text-[#111827]">{phase.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#4b5565]">{phase.desc}</p>
             </div>
           ))}
         </div>
@@ -107,34 +109,35 @@ export function AboutUsPage({ onOpenModal }) {
   return (
     <section className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 className="text-[clamp(30px,4vw,52px)] font-extrabold tracking-[-0.035em] text-[#16233F]">
-          About TREVOTEK
+        <p className="text-sm font-medium text-[#2b4eff]">About</p>
+        <h1 className="mt-2 text-[clamp(32px,4.2vw,52px)] font-medium tracking-[-0.03em] text-[#111827]">
+          About Trevotek
         </h1>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#5F6E8A] sm:text-lg">
-          Headquartered globally, TREVOTEK unites senior software architects,
-          UI/UX designers, and AI engineers to ship mission-critical digital
-          products worldwide.
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#4b5565] sm:text-lg">
+          Operating globally, Trevotek unites senior software architects,
+          product designers, and AI engineers to build reliable digital products
+          for growing businesses worldwide.
         </p>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <div className="rounded-[24px] bg-[#F7F9FD] p-8">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#4461A9]">
-              Global Operations
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="rounded-2xl bg-[#f5f7fa] p-8">
+            <div className="text-xs font-medium text-[#2b4eff]">
+              Global operations
             </div>
-            <h2 className="mt-2 text-2xl font-bold text-[#16233F]">Worldwide</h2>
-            <p className="mt-2 text-sm text-[#5F6E8A]">
-              Serving enterprise fintech, e-commerce, and digital innovators
-              worldwide.
+            <h2 className="mt-2 text-2xl font-medium text-[#111827]">Worldwide delivery</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#4b5565]">
+              Serving enterprise fintech, e-commerce, healthcare, and SaaS teams
+              across international time zones.
             </p>
           </div>
-          <div className="rounded-[24px] bg-[#F7F9FD] p-8">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#4461A9]">
-              Global Delivery
+          <div className="rounded-2xl bg-[#f5f7fa] p-8">
+            <div className="text-xs font-medium text-[#2b4eff]">
+              Engineering pods
             </div>
-            <h2 className="mt-2 text-2xl font-bold text-[#16233F]">Remote Engineering Labs</h2>
-            <p className="mt-2 text-sm text-[#5F6E8A]">
-              Dedicated full-stack squads delivering Shopify, WordPress, PHP,
-              Java, React, and Mobile Apps worldwide.
+            <h2 className="mt-2 text-2xl font-medium text-[#111827]">Dedicated full-stack squads</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#4b5565]">
+              Cross-functional teams delivering Shopify, WordPress, PHP, Java,
+              React, Next.js, and native mobile applications.
             </p>
           </div>
         </div>
@@ -142,9 +145,9 @@ export function AboutUsPage({ onOpenModal }) {
         <button
           type="button"
           onClick={onOpenModal}
-          className="mt-10 cursor-pointer rounded-full bg-[#4461A9] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#365091]"
+          className="mt-10 h-11 cursor-pointer rounded-lg bg-[#2b4eff] px-6 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1f3ed9]"
         >
-          Meet Our Leadership Team →
+          Schedule a call with our leads →
         </button>
       </div>
     </section>
@@ -172,42 +175,43 @@ export function ContactUsPage({ onOpenModal }) {
     <section className="bg-white py-20">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-5">
-          <h1 className="text-[clamp(30px,4vw,48px)] font-extrabold tracking-[-0.035em] text-[#16233F]">
-            Start a Conversation
+          <p className="text-sm font-medium text-[#2b4eff]">Contact</p>
+          <h1 className="mt-2 text-[clamp(30px,4vw,46px)] font-medium tracking-[-0.03em] text-[#111827]">
+            Start a conversation
           </h1>
-          <p className="mt-3 text-base text-[#5F6E8A]">
-            Scope-ready proposal with automatic NDA protection or a direct
-            30-minute Discovery Call.
+          <p className="mt-3 text-base leading-relaxed text-[#4b5565]">
+            Request a scoped proposal with mutual NDA protection or book a
+            direct 30-minute discovery call.
           </p>
 
           <div className="mt-8 space-y-4">
-            <div className="rounded-[24px] bg-[#F7F9FD] p-6">
-              <div className="text-xs font-bold uppercase text-[#4461A9]">Dubai Office</div>
-              <div className="mt-1 text-sm font-semibold text-[#16233F]">
-                Business Bay, Dubai, United Arab Emirates
+            <div className="rounded-2xl bg-[#f5f7fa] p-6">
+              <div className="text-xs font-medium text-[#6b7487]">Global coverage</div>
+              <div className="mt-1 text-sm font-medium text-[#111827]">
+                Serving clients worldwide across overlapping time zones
               </div>
             </div>
-            <div className="rounded-[24px] bg-[#F7F9FD] p-6">
-              <div className="text-xs font-bold uppercase text-[#4461A9]">Direct Email</div>
-              <div className="mt-1 text-sm font-semibold text-[#16233F]">
+            <div className="rounded-2xl bg-[#f5f7fa] p-6">
+              <div className="text-xs font-medium text-[#6b7487]">Direct contact</div>
+              <div className="mt-1 text-sm font-medium tabular-nums text-[#111827]">
                 info@trevotek.com · +92 347 2373293
               </div>
             </div>
             <button
               type="button"
               onClick={onOpenModal}
-              className="w-full cursor-pointer rounded-full bg-[#16233F] py-3.5 text-sm font-semibold text-white"
+              className="h-11 w-full cursor-pointer rounded-lg bg-[#111827] text-sm font-medium text-white transition-colors duration-150 hover:bg-[#2b4eff]"
             >
-              Book 30-Min Discovery Call
+              Book 30-min discovery call
             </button>
           </div>
         </div>
 
-        <div className="rounded-[28px] bg-[#F7F9FD] p-7 sm:p-10 lg:col-span-7">
+        <div className="rounded-2xl bg-[#f5f7fa] p-6 sm:p-10 lg:col-span-7">
           {sent ? (
-            <div className="rounded-2xl bg-emerald-50 p-6 text-sm font-semibold text-[#047857]">
-              Proposal request received for {form.service}! Our Dubai
-              engineering leads will reply to {form.email}.
+            <div className="rounded-xl bg-white p-6 text-sm font-medium text-[#16a34a]">
+              Proposal request received for {form.service}. Our engineering
+              leads will reply to {form.email}.
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -217,23 +221,23 @@ export function ContactUsPage({ onOpenModal }) {
                   required
                   value={form.name}
                   onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-                  placeholder="Full Name *"
-                  className="rounded-xl bg-white px-4 py-3 text-sm text-[#16233F] outline-none"
+                  placeholder="Full name"
+                  className="h-11 rounded-lg bg-white px-4 text-sm text-[#111827] outline-none placeholder:text-[#6b7487]"
                 />
                 <input
                   type="email"
                   required
                   value={form.email}
                   onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
-                  placeholder="Work Email *"
-                  className="rounded-xl bg-white px-4 py-3 text-sm text-[#16233F] outline-none"
+                  placeholder="Work email"
+                  className="h-11 rounded-lg bg-white px-4 text-sm text-[#111827] outline-none placeholder:text-[#6b7487]"
                 />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <select
                   value={form.service}
                   onChange={(e) => setForm((p) => ({ ...p, service: e.target.value }))}
-                  className="rounded-xl bg-white px-4 py-3 text-sm text-[#16233F] outline-none"
+                  className="h-11 rounded-lg bg-white px-4 text-sm text-[#111827] outline-none"
                 >
                   <option>Custom Software Development</option>
                   <option>WordPress / Shopify E-Commerce</option>
@@ -244,7 +248,7 @@ export function ContactUsPage({ onOpenModal }) {
                 <select
                   value={form.budget}
                   onChange={(e) => setForm((p) => ({ ...p, budget: e.target.value }))}
-                  className="rounded-xl bg-white px-4 py-3 text-sm text-[#16233F] outline-none"
+                  className="h-11 rounded-lg bg-white px-4 text-sm text-[#111827] outline-none"
                 >
                   <option>$10k – $25k</option>
                   <option>$25k – $60k</option>
@@ -255,10 +259,10 @@ export function ContactUsPage({ onOpenModal }) {
                 rows={4}
                 value={form.message}
                 onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
-                placeholder="Tell us about your project goals, timeline, and tech stack..."
-                className="w-full rounded-xl bg-white px-4 py-3 text-sm text-[#16233F] outline-none"
+                placeholder="Tell us about your project goals, timeline, and stack"
+                className="w-full rounded-lg bg-white p-4 text-sm text-[#111827] outline-none placeholder:text-[#6b7487]"
               />
-              <label className="flex items-center gap-2 text-xs text-[#5F6E8A]">
+              <label className="flex items-center gap-2 text-xs text-[#4b5565]">
                 <input
                   type="checkbox"
                   checked={form.nda}
@@ -268,9 +272,9 @@ export function ContactUsPage({ onOpenModal }) {
               </label>
               <button
                 type="submit"
-                className="cursor-pointer rounded-full bg-[#4461A9] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#365091]"
+                className="h-11 cursor-pointer rounded-lg bg-[#2b4eff] px-6 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1f3ed9]"
               >
-                Send Proposal Request →
+                Send proposal request →
               </button>
             </form>
           )}
@@ -284,29 +288,29 @@ export function TestimonialsPage() {
   return (
     <section className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 className="text-[clamp(30px,4vw,52px)] font-extrabold tracking-[-0.035em] text-[#16233F]">
-          Client Testimonials &amp; Reviews
+        <p className="text-sm font-medium text-[#2b4eff]">Reviews</p>
+        <h1 className="mt-2 text-[clamp(32px,4.2vw,52px)] font-medium tracking-[-0.03em] text-[#111827]">
+          Client testimonials
         </h1>
-        <p className="mt-3 max-w-2xl text-base text-[#5F6E8A]">
-          Rated 4.9 / 5 stars across 150+ delivered web, mobile, and enterprise
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#4b5565]">
+          Rated 4.9 / 5 across 150+ delivered web, mobile, and enterprise
           platforms on Clutch, GoodFirms, and Google.
         </p>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
           {TESTIMONIALS_LIST.map((item) => (
-            <div key={item.company} className="flex flex-col justify-between rounded-[24px] bg-[#F7F9FD] p-7">
+            <div key={item.company} className="flex flex-col justify-between rounded-2xl bg-[#f5f7fa] p-7">
               <div>
-                <div className="text-base text-[#F59E0B]">★★★★★</div>
-                <p className="mt-4 text-sm leading-relaxed text-[#16233F]">
+                <div className="text-xs font-medium tabular-nums text-[#2b4eff]">
+                  5.0 / 5 · {item.platform}
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-[#111827]">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>
               <div className="mt-6">
-                <div className="text-sm font-bold text-[#16233F]">{item.author}</div>
-                <div className="text-xs text-[#5F6E8A]">{item.company}</div>
-                <div className="mt-2 inline-block rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-[#4461A9]">
-                  {item.platform}
-                </div>
+                <div className="text-sm font-medium text-[#111827]">{item.author}</div>
+                <div className="text-xs text-[#6b7487]">{item.company}</div>
               </div>
             </div>
           ))}
@@ -318,39 +322,40 @@ export function TestimonialsPage() {
 
 export function CareersPage({ onOpenModal }) {
   const roles = [
-    { title: 'Senior React & Next.js Engineer', location: 'Dubai / Remote' },
-    { title: 'Lead Java Spring Boot Architect', location: 'Dubai / Hybrid' },
-    { title: 'Senior WordPress & Shopify Developer', location: 'Remote' },
-    { title: 'AI / LLM Systems Engineer', location: 'Dubai / Remote' },
+    { title: 'Senior React & Next.js Engineer', location: 'Remote · Global' },
+    { title: 'Lead Java Spring Boot Architect', location: 'Remote · Global' },
+    { title: 'Senior WordPress & Shopify Developer', location: 'Remote · Global' },
+    { title: 'AI / LLM Systems Engineer', location: 'Remote · Global' },
   ]
 
   return (
     <section className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 className="text-[clamp(30px,4vw,52px)] font-extrabold tracking-[-0.035em] text-[#16233F]">
-          Life at TREVOTEK &amp; Careers
+        <p className="text-sm font-medium text-[#2b4eff]">Careers</p>
+        <h1 className="mt-2 text-[clamp(32px,4.2vw,52px)] font-medium tracking-[-0.03em] text-[#111827]">
+          Careers &amp; engineering culture
         </h1>
-        <p className="mt-3 max-w-2xl text-base text-[#5F6E8A]">
-          Remote-first global engineering culture, quarterly AI hackathons, and
-          high-ownership product teams in Dubai &amp; worldwide.
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#4b5565]">
+          Remote-first engineering culture, high-ownership product squads, and
+          direct collaboration with global founders.
         </p>
 
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {roles.map((role) => (
             <div
               key={role.title}
-              className="flex items-center justify-between rounded-[24px] bg-[#F7F9FD] p-6"
+              className="flex items-center justify-between rounded-2xl bg-[#f5f7fa] p-6"
             >
               <div>
-                <h2 className="text-lg font-bold text-[#16233F]">{role.title}</h2>
-                <div className="mt-1 text-xs font-medium text-[#5F6E8A]">
+                <h2 className="text-base font-medium text-[#111827]">{role.title}</h2>
+                <div className="mt-1 text-xs text-[#6b7487]">
                   {role.location}
                 </div>
               </div>
               <button
                 type="button"
                 onClick={onOpenModal}
-                className="cursor-pointer rounded-full bg-[#4461A9] px-5 py-2 text-xs font-semibold text-white"
+                className="h-9 cursor-pointer rounded-lg bg-[#111827] px-4 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#2b4eff]"
               >
                 Apply
               </button>

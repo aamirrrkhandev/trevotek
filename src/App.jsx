@@ -4,6 +4,7 @@ import FloatingWhatsApp from './components/FloatingWhatsApp'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import IndustriesSection from './components/IndustriesSection'
 import PackagesSection from './components/PackagesSection'
 import ProcessSection from './components/ProcessSection'
 import ProjectEstimator from './components/ProjectEstimator'
@@ -50,7 +51,7 @@ const SPECIALIZED_ROUTES = new Set([
 
 const PAGE_META = {
   '/custom-software-development': {
-    title: 'Custom Software Development | Dubai & Global — TREVOTEK',
+    title: 'Custom Software Development | Global Engineering — TREVOTEK',
     description: 'Enterprise custom software, SaaS, cloud modernization, ISO 27001, HIPAA, and global engineering.',
   },
   '/portfolio': {
@@ -75,7 +76,7 @@ const PAGE_META = {
   },
   '/life-at-inceptives': {
     title: 'Careers & Engineering Culture | TREVOTEK',
-    description: 'Join our remote-first engineering teams in Dubai and worldwide.',
+    description: 'Join our remote-first engineering teams worldwide.',
   },
   '/social-automation': {
     title: 'Social Media AI & Monthly Subscription Dashboard | TREVOTEK',
@@ -192,6 +193,7 @@ function App() {
         <TechStackWave />
         <TrustMarquee />
         <ServicesBento onNavigate={navigate} />
+        <IndustriesSection onOpenModal={() => setMeetingModalOpen(true)} />
         <TechStackMatrix />
         <PackagesSection onOpenModal={() => setMeetingModalOpen(true)} />
         <ProcessSection />
@@ -203,7 +205,7 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#16233F]">
+    <div className="min-h-screen bg-white text-[#111827]">
       <Header
         onNavigate={navigate}
         onOpenModal={() => setMeetingModalOpen(true)}
@@ -211,7 +213,7 @@ function App() {
       <main>
         <Suspense
           fallback={
-            <div className="mx-auto max-w-7xl px-4 py-24 text-center text-sm text-[#5F6E8A]">
+            <div className="mx-auto max-w-7xl px-4 py-24 text-center text-sm text-[#6b7487]">
               Loading...
             </div>
           }

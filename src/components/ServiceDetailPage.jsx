@@ -6,7 +6,7 @@ export default function ServiceDetailPage({ service, onNavigate }) {
     name: '',
     email: '',
     phone: '',
-    budget: 'AED 15k–30k',
+    budget: '$10k – $25k',
     details: '',
   })
   const [submitted, setSubmitted] = useState(false)
@@ -18,61 +18,56 @@ export default function ServiceDetailPage({ service, onNavigate }) {
   }
 
   return (
-    <div className="bg-white text-[#131314]">
+    <div className="bg-white text-[#111827]">
       {/* Section 1: Service Hero */}
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs font-medium text-[#5f6368]">
+          <div className="flex items-center gap-2 text-xs text-[#6b7487]">
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="cursor-pointer hover:text-[#131314]"
+              className="cursor-pointer hover:text-[#111827]"
             >
               Home
             </button>
             <span>/</span>
             <span>Services</span>
             <span>/</span>
-            <span className="font-semibold text-[#6d28d9]">{service.name}</span>
+            <span className="font-medium text-[#111827]">{service.name}</span>
           </div>
 
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <span className="inline-flex items-center rounded-full bg-[#f5f6f8] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#6d28d9]">
-                {service.badge}
-              </span>
-              <h1 className="mt-4 text-4xl font-bold leading-[1.1] tracking-[-0.03em] text-[#131314] sm:text-5xl">
-                {service.heroTitle}{' '}
-                <span className="bg-gradient-to-r from-[#2b4eff] via-[#6d28d9] to-[#9b2cff] bg-clip-text text-transparent">
-                  {service.heroHighlight}
-                </span>
+              <p className="text-sm font-medium text-[#2b4eff]">{service.badge}</p>
+              <h1 className="mt-3 text-4xl font-medium leading-[1.08] tracking-[-0.03em] text-[#111827] sm:text-5xl">
+                {service.heroTitle} {service.heroHighlight}
               </h1>
-              <p className="mt-5 text-base leading-relaxed text-[#5f6368] sm:text-lg">
+              <p className="mt-5 text-base leading-relaxed text-[#4b5565] sm:text-lg">
                 {service.heroSubtitle}
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href="#service-lead-form"
-                  className="inline-flex items-center rounded-full bg-gradient-to-r from-[#2b4eff] via-[#6d28d9] to-[#9b2cff] px-7 py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-95"
+                  className="inline-flex h-12 items-center rounded-lg bg-[#2b4eff] px-6 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1f3ed9]"
                 >
-                  Get Free Proposal →
+                  Request a free proposal →
                 </a>
                 <a
                   href="#service-deliverables"
-                  className="inline-flex items-center rounded-full bg-[#f5f6f8] px-6 py-3.5 text-sm font-semibold text-[#131314] hover:bg-[#e5e7eb]"
+                  className="inline-flex h-12 items-center rounded-lg bg-[#f5f7fa] px-6 text-sm font-medium text-[#111827] transition-colors duration-150 hover:bg-[#eceff4]"
                 >
-                  Explore Capabilities
+                  Explore capabilities
                 </a>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-3xl bg-[#f7f8fa] p-3">
+              <div className="overflow-hidden rounded-2xl bg-[#f5f7fa] p-3">
                 <img
                   src={service.image}
                   alt={service.name}
-                  className="aspect-[16/10] w-full rounded-2xl object-cover"
+                  className="aspect-[16/10] w-full rounded-xl object-cover"
                 />
               </div>
             </div>
@@ -81,14 +76,14 @@ export default function ServiceDetailPage({ service, onNavigate }) {
       </section>
 
       {/* Section 2: Key Performance Metrics */}
-      <section className="bg-[#fafbfd] py-12">
+      <section className="bg-[#f5f7fa] py-12">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
           {service.metrics.map((metric) => (
             <div key={metric.label} className="rounded-2xl bg-white p-6">
-              <div className="bg-gradient-to-r from-[#2b4eff] to-[#9b2cff] bg-clip-text text-2xl font-extrabold text-transparent sm:text-3xl">
+              <div className="text-2xl font-medium tabular-nums text-[#2b4eff] sm:text-3xl">
                 {metric.value}
               </div>
-              <div className="mt-1 text-xs font-medium text-[#5f6368] sm:text-sm">
+              <div className="mt-1 text-xs text-[#4b5565] sm:text-sm">
                 {metric.label}
               </div>
             </div>
@@ -99,19 +94,19 @@ export default function ServiceDetailPage({ service, onNavigate }) {
       {/* Section 3: Business Challenges We Solve */}
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#131314] sm:text-4xl">
-            Challenges We Solve
+          <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#111827] sm:text-4xl">
+            Challenges we solve
           </h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
             {service.challenges.map((item, idx) => (
-              <div key={item.title} className="rounded-3xl bg-[#f7f8fa] p-7">
-                <span className="text-xs font-bold text-[#6d28d9]">
+              <div key={item.title} className="rounded-2xl bg-[#f5f7fa] p-6">
+                <span className="text-xs font-medium tabular-nums text-[#2b4eff]">
                   0{idx + 1}
                 </span>
-                <h3 className="mt-3 text-lg font-bold text-[#131314]">
+                <h3 className="mt-3 text-base font-medium text-[#111827]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#5f6368]">
+                <p className="mt-2 text-sm leading-relaxed text-[#4b5565]">
                   {item.description}
                 </p>
               </div>
@@ -121,16 +116,16 @@ export default function ServiceDetailPage({ service, onNavigate }) {
       </section>
 
       {/* Section 4: Core Deliverables Grid */}
-      <section id="service-deliverables" className="bg-[#fafbfd] py-16 sm:py-20">
+      <section id="service-deliverables" className="bg-[#f5f7fa] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#131314] sm:text-4xl">
-            What You Get With {service.name}
+          <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#111827] sm:text-4xl">
+            What you get with {service.name}
           </h2>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {service.deliverables.map((item) => (
-              <div key={item.title} className="rounded-3xl bg-white p-7">
-                <h3 className="text-lg font-bold text-[#131314]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#5f6368]">
+              <div key={item.title} className="rounded-2xl bg-white p-6">
+                <h3 className="text-base font-medium text-[#111827]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#4b5565]">
                   {item.description}
                 </p>
               </div>
@@ -142,14 +137,14 @@ export default function ServiceDetailPage({ service, onNavigate }) {
       {/* Section 5: Tech Stack & Integrations */}
       <section className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold tracking-[-0.02em] text-[#131314] sm:text-3xl">
-            Technologies &amp; Tools We Use
+          <h2 className="text-2xl font-medium tracking-[-0.02em] text-[#111827] sm:text-3xl">
+            Technologies &amp; tools
           </h2>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-2.5">
             {service.techStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-full bg-[#f5f6f8] px-5 py-2.5 text-sm font-semibold text-[#131314]"
+                className="rounded-lg bg-[#f5f7fa] px-4 py-2 text-sm font-medium text-[#111827]"
               >
                 {tech}
               </span>
@@ -159,50 +154,52 @@ export default function ServiceDetailPage({ service, onNavigate }) {
       </section>
 
       {/* Section 6: 4-Step Delivery Process */}
-      <section className="bg-[#f7f8fa] py-16 sm:py-20">
+      <section className="bg-[#f5f7fa] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#131314] sm:text-4xl">
-            Our {service.name} Process
+          <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#111827] sm:text-4xl">
+            Our {service.name} process
           </h2>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {service.process.map((step) => (
-              <div key={step.step} className="rounded-3xl bg-white p-6">
-                <div className="bg-gradient-to-r from-[#2b4eff] to-[#9b2cff] bg-clip-text text-lg font-extrabold text-transparent">
+              <div key={step.step} className="rounded-2xl bg-white p-6">
+                <div className="text-xs font-medium tabular-nums text-[#2b4eff]">
                   {step.step}
                 </div>
-                <h3 className="mt-3 text-base font-bold text-[#131314]">
+                <h3 className="mt-3 text-base font-medium text-[#111827]">
                   {step.title}
                 </h3>
-                <p className="mt-1.5 text-sm text-[#5f6368]">{step.desc}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#4b5565]">
+                  {step.desc}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section 7: Interactive FAQs (Backed by FAQPage Schema) */}
+      {/* Section 7: Interactive FAQs */}
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-3xl font-bold tracking-[-0.03em] text-[#131314] sm:text-4xl">
-            Frequently Asked Questions
+          <h2 className="text-center text-3xl font-medium tracking-[-0.03em] text-[#111827] sm:text-4xl">
+            Frequently asked questions
           </h2>
-          <div className="mt-8 space-y-3">
+          <div className="mt-8 divide-y divide-[#111827]/8">
             {service.faqs.map((faq, idx) => {
               const isOpen = openFaq === idx
               return (
-                <div key={faq.question} className="rounded-2xl bg-[#f7f8fa] p-5">
+                <div key={faq.question} className="py-5">
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 text-left text-base font-semibold text-[#131314]"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 text-left text-base font-medium text-[#111827]"
                   >
                     <span>{faq.question}</span>
-                    <span className="text-lg text-[#6d28d9]">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#f5f7fa] text-sm text-[#4b5565]">
                       {isOpen ? '−' : '+'}
                     </span>
                   </button>
                   {isOpen && (
-                    <p className="mt-3 text-sm leading-relaxed text-[#5f6368]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#4b5565]">
                       {faq.answer}
                     </p>
                   )}
@@ -216,19 +213,19 @@ export default function ServiceDetailPage({ service, onNavigate }) {
       {/* Section 8: Dedicated Lead Capture Form */}
       <section id="service-lead-form" className="bg-white pb-20 pt-4">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-gradient-to-br from-[#f4f6ff] via-[#f7f8fa] to-[#f5f0ff] p-7 sm:p-12">
-            <h2 className="text-2xl font-bold tracking-[-0.02em] text-[#131314] sm:text-3xl">
-              Start Your {service.name} Project
+          <div className="rounded-2xl bg-[#f5f7fa] p-6 sm:p-10">
+            <h2 className="text-2xl font-medium tracking-[-0.02em] text-[#111827] sm:text-3xl">
+              Start your {service.name} project
             </h2>
-            <p className="mt-2 text-sm text-[#5f6368]">
-              Share your requirements and get a tailored roadmap &amp; timeline
+            <p className="mt-2 text-sm text-[#4b5565]">
+              Share your requirements to receive a tailored roadmap and timeline
               within 24 hours.
             </p>
 
             {submitted ? (
-              <div className="mt-6 rounded-2xl bg-emerald-50 p-6 text-sm font-semibold text-[#047857]">
-                Thank you, {lead.name}! Your {service.name} inquiry has been
-                received. Our team will reach out to {lead.email} shortly.
+              <div className="mt-6 rounded-xl bg-white p-6 text-sm font-medium text-[#16a34a]">
+                Thank you, {lead.name}. Your {service.name} inquiry has been
+                received. Our team will reply to {lead.email} shortly.
               </div>
             ) : (
               <form onSubmit={handleLeadSubmit} className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -237,52 +234,52 @@ export default function ServiceDetailPage({ service, onNavigate }) {
                   required
                   value={lead.name}
                   onChange={(e) => setLead((p) => ({ ...p, name: e.target.value }))}
-                  placeholder="Full Name *"
-                  className="rounded-xl bg-white px-4 py-3 text-sm text-[#131314] outline-none"
+                  placeholder="Full name"
+                  className="h-11 rounded-lg bg-white px-4 text-sm text-[#111827] outline-none placeholder:text-[#6b7487]"
                 />
                 <input
                   type="email"
                   required
                   value={lead.email}
                   onChange={(e) => setLead((p) => ({ ...p, email: e.target.value }))}
-                  placeholder="Work Email *"
-                  className="rounded-xl bg-white px-4 py-3 text-sm text-[#131314] outline-none"
+                  placeholder="Work email"
+                  className="h-11 rounded-lg bg-white px-4 text-sm text-[#111827] outline-none placeholder:text-[#6b7487]"
                 />
                 <input
                   type="tel"
                   value={lead.phone}
                   onChange={(e) => setLead((p) => ({ ...p, phone: e.target.value }))}
-                  placeholder="Phone / WhatsApp"
-                  className="rounded-xl bg-white px-4 py-3 text-sm text-[#131314] outline-none"
+                  placeholder="Phone or WhatsApp"
+                  className="h-11 rounded-lg bg-white px-4 text-sm text-[#111827] outline-none placeholder:text-[#6b7487]"
                 />
                 <select
                   value={lead.budget}
                   onChange={(e) => setLead((p) => ({ ...p, budget: e.target.value }))}
-                  className="rounded-xl bg-white px-4 py-3 text-sm text-[#131314] outline-none"
+                  className="h-11 rounded-lg bg-white px-4 text-sm text-[#111827] outline-none"
                 >
-                  <option>AED 10k–25k</option>
-                  <option>AED 25k–60k</option>
-                  <option>AED 60k+</option>
+                  <option>$10k – $25k</option>
+                  <option>$25k – $60k</option>
+                  <option>$60k+</option>
                 </select>
                 <textarea
                   rows={3}
                   value={lead.details}
                   onChange={(e) => setLead((p) => ({ ...p, details: e.target.value }))}
-                  placeholder={`Tell us about your ${service.name} goals...`}
-                  className="rounded-xl bg-white px-4 py-3 text-sm text-[#131314] outline-none sm:col-span-2"
+                  placeholder={`Describe your ${service.name} goals`}
+                  className="rounded-lg bg-white p-4 text-sm text-[#111827] outline-none placeholder:text-[#6b7487] sm:col-span-2"
                 />
                 <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
                   <button
                     type="submit"
-                    className="cursor-pointer rounded-full bg-gradient-to-r from-[#2b4eff] via-[#6d28d9] to-[#9b2cff] px-7 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-95"
+                    className="h-11 cursor-pointer rounded-lg bg-[#2b4eff] px-6 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1f3ed9]"
                   >
-                    Request Free Proposal →
+                    Request free proposal →
                   </button>
                   <a
-                    href={`https://wa.me/923472373293?text=${encodeURIComponent(`Hi TREVOTEK! I'm interested in ${service.name}.`)}`}
+                    href={`https://wa.me/923472373293?text=${encodeURIComponent(`Hi Trevotek, I'm interested in ${service.name}.`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-full bg-[#10B981] px-6 py-3 text-sm font-semibold text-white"
+                    className="inline-flex h-11 items-center rounded-lg bg-[#111827] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#16a34a]"
                   >
                     Chat on WhatsApp
                   </a>
