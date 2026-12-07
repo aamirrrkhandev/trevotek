@@ -55,38 +55,38 @@ export default function Footer({ onNavigate }) {
             </div>
           </div>
 
-          {/* Column 2: Services Directory */}
+          {/* Column 2: Six Core Solutions */}
           <div>
-            <h3 className="text-sm font-medium text-[#111827]">Services</h3>
+            <h3 className="text-sm font-medium text-[#111827]">Solutions</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#4b5565]">
               <li>
-                <a href="/custom-software-development" onClick={(e) => handleNav(e, '/custom-software-development')} className="transition-colors duration-150 hover:text-[#111827]">
-                  Custom Software
+                <a href="/solutions/healthcare-solutions/" onClick={(e) => handleNav(e, '/solutions/healthcare-solutions/')} className="transition-colors duration-150 hover:text-[#111827]">
+                  Healthcare Solutions
                 </a>
               </li>
               <li>
-                <a href="/mobile-app-development" onClick={(e) => handleNav(e, '/mobile-app-development')} className="transition-colors duration-150 hover:text-[#111827]">
-                  Mobile Apps (iOS &amp; Android)
+                <a href="/solutions/education-solutions/" onClick={(e) => handleNav(e, '/solutions/education-solutions/')} className="transition-colors duration-150 hover:text-[#111827]">
+                  Education Solutions
                 </a>
               </li>
               <li>
-                <a href="/services/shopify-development" onClick={(e) => handleNav(e, '/services/shopify-development')} className="transition-colors duration-150 hover:text-[#111827]">
-                  Shopify &amp; WordPress
+                <a href="/solutions/digital-technology/" onClick={(e) => handleNav(e, '/solutions/digital-technology/')} className="transition-colors duration-150 hover:text-[#111827]">
+                  Digital Technology
                 </a>
               </li>
               <li>
-                <a href="/services/php-development" onClick={(e) => handleNav(e, '/services/php-development')} className="transition-colors duration-150 hover:text-[#111827]">
-                  PHP, Java &amp; React
+                <a href="/solutions/engineering-solutions/" onClick={(e) => handleNav(e, '/solutions/engineering-solutions/')} className="transition-colors duration-150 hover:text-[#111827]">
+                  Engineering Solutions
                 </a>
               </li>
               <li>
-                <a href="/ai-development-services" onClick={(e) => handleNav(e, '/ai-development-services')} className="transition-colors duration-150 hover:text-[#111827]">
-                  AI &amp; Automation
+                <a href="/solutions/procurement-sourcing/" onClick={(e) => handleNav(e, '/solutions/procurement-sourcing/')} className="transition-colors duration-150 hover:text-[#111827]">
+                  Procurement &amp; Sourcing
                 </a>
               </li>
               <li>
-                <a href="/blockchain-development" onClick={(e) => handleNav(e, '/blockchain-development')} className="transition-colors duration-150 hover:text-[#111827]">
-                  Blockchain &amp; Web3
+                <a href="/solutions/project-implementation/" onClick={(e) => handleNav(e, '/solutions/project-implementation/')} className="transition-colors duration-150 hover:text-[#111827]">
+                  Project Implementation
                 </a>
               </li>
             </ul>

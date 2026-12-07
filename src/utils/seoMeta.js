@@ -3,27 +3,37 @@ import { trackPageView } from './analytics'
 
 const BASE_URL = 'https://trevotek.com'
 
-export function useDocumentMeta({ title, description, keywords = '', path = '/', service = null }) {
+function upsertMeta(attrName, attrValue, content) {
+  let tag = document.querySelector(`meta[${attrName}="${attrValue}"]`)
+  if (!tag) {
+    tag = document.createElement('meta')
+    tag.setAttribute(attrName, attrValue)
+    document.head.appendChild(tag)
+  }
+  tag.content = content
+}
+
+export function useDocumentMeta({
+  title,
+  description,
+  keywords = '',
+  path = '/',
+  service = null,
+  solution = null,
+}) {
   useEffect(() => {
     document.title = title
 
-    let metaDesc = document.querySelector('meta[name="description"]')
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta')
-      metaDesc.name = 'description'
-      document.head.appendChild(metaDesc)
-    }
-    metaDesc.content = description
-
+    upsertMeta('name', 'description', description)
     if (keywords) {
-      let metaKeywords = document.querySelector('meta[name="keywords"]')
-      if (!metaKeywords) {
-        metaKeywords = document.createElement('meta')
-        metaKeywords.name = 'keywords'
-        document.head.appendChild(metaKeywords)
-      }
-      metaKeywords.content = keywords
+      upsertMeta('name', 'keywords', keywords)
     }
+
+    const canonicalUrl = `${BASE_URL}${path}`
+    upsertMeta('property', 'og:type', 'website')
+    upsertMeta('property', 'og:title', title)
+    upsertMeta('property', 'og:description', description)
+    upsertMeta('property', 'og:url', canonicalUrl)
 
     let canonical = document.querySelector('link[rel="canonical"]')
     if (!canonical) {
@@ -31,7 +41,7 @@ export function useDocumentMeta({ title, description, keywords = '', path = '/',
       canonical.rel = 'canonical'
       document.head.appendChild(canonical)
     }
-    canonical.href = `${BASE_URL}${path}`
+    canonical.href = canonicalUrl
 
     const existingSchema = document.getElementById('trevotek-jsonld')
     if (existingSchema) {
@@ -45,16 +55,47 @@ export function useDocumentMeta({ title, description, keywords = '', path = '/',
         url: BASE_URL,
         email: 'info@trevotek.com',
         telephone: '+923472373293',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'Business Bay',
-          addressLocality: 'Dubai',
-          addressCountry: 'AE',
-        },
+        areaServed: 'Worldwide',
       },
     ]
 
-    if (service) {
+    if (solution) {
+      graph.push({
+        '@type': 'Service',
+        name: solution.name,
+        serviceType: solution.primaryKeyword,
+        description: solution.metaDescription,
+        provider: {
+          '@type': 'Organization',
+          name: 'TREVOTEK',
+          url: BASE_URL,
+        },
+        areaServed: ['Worldwide'],
+      })
+
+      graph.push({
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Solutions', item: `${BASE_URL}/solutions/` },
+          { '@type': 'ListItem', position: 3, name: solution.name, item: canonicalUrl },
+        ],
+      })
+
+      if (solution.faqs?.length) {
+        graph.push({
+          '@type': 'FAQPage',
+          mainEntity: solution.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        })
+      }
+    } else if (service) {
       graph.push({
         '@type': 'Service',
         name: service.name,
@@ -71,7 +112,7 @@ export function useDocumentMeta({ title, description, keywords = '', path = '/',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
           { '@type': 'ListItem', position: 2, name: 'Services', item: `${BASE_URL}/#services` },
-          { '@type': 'ListItem', position: 3, name: service.name, item: `${BASE_URL}${path}` },
+          { '@type': 'ListItem', position: 3, name: service.name, item: canonicalUrl },
         ],
       })
 
@@ -99,5 +140,5 @@ export function useDocumentMeta({ title, description, keywords = '', path = '/',
     })
     document.head.appendChild(script)
     trackPageView(path, title)
-  }, [title, description, keywords, path, service])
+  }, [title, description, keywords, path, service, solution])
 }

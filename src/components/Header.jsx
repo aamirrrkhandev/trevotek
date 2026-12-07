@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import logoImg from '../assets/logo.png'
 
+const SOLUTION_ROUTES = [
+  { label: 'Healthcare Solutions', desc: 'Medical infrastructure, equipment & clinical tech', path: '/solutions/healthcare-solutions/' },
+  { label: 'Education Solutions', desc: 'Campus infrastructure & digital learning systems', path: '/solutions/education-solutions/' },
+  { label: 'Digital Technology', desc: 'Enterprise IT, integration & cloud systems', path: '/solutions/digital-technology/' },
+  { label: 'Engineering Solutions', desc: 'Technical planning & infrastructure coordination', path: '/solutions/engineering-solutions/' },
+  { label: 'Procurement & Sourcing', desc: 'Strategic global sourcing & equipment supply', path: '/solutions/procurement-sourcing/' },
+  { label: 'Project Implementation', desc: 'Multi-stakeholder coordination & delivery', path: '/solutions/project-implementation/' },
+]
+
 const SERVICE_ROUTES = [
   { label: 'Custom Software Development', desc: 'SaaS platforms, APIs & cloud systems', path: '/custom-software-development' },
   { label: 'Mobile App Development', desc: 'iOS, Android, Flutter & React Native', path: '/mobile-app-development' },
@@ -16,17 +25,18 @@ const SERVICE_ROUTES = [
 ]
 
 const NAV_LINKS = [
-  { label: 'Services', path: '/custom-software-development', hasDropdown: true },
+  { label: 'Solutions', path: '/solutions/', dropdownKey: 'solutions' },
+  { label: 'Services', path: '/custom-software-development', dropdownKey: 'services' },
   { label: 'Social AI', path: '/social-automation' },
-  { label: 'Portfolio', path: '/portfolio' },
-  { label: 'Process', path: '/process' },
+  { label: 'Projects', path: '/portfolio' },
   { label: 'About', path: '/about-us' },
-  { label: 'Testimonials', path: '/testimonials' },
+  { label: 'Contact', path: '/contact-us' },
 ]
 
 export default function Header({ onNavigate, onOpenModal }) {
-  const [servicesOpen, setServicesOpen] = useState(false)
+  const [openMenu, setOpenMenu] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false)
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
   const closeTimerRef = useRef(null)
 
@@ -39,14 +49,14 @@ export default function Header({ onNavigate, onOpenModal }) {
 
   function scheduleClose() {
     cancelClose()
-    closeTimerRef.current = setTimeout(() => setServicesOpen(false), 140)
+    closeTimerRef.current = setTimeout(() => setOpenMenu(null), 140)
   }
 
   useEffect(() => () => cancelClose(), [])
 
   function handleNavClick(e, path) {
     e.preventDefault()
-    setServicesOpen(false)
+    setOpenMenu(null)
     setMobileOpen(false)
     onNavigate(path)
   }
@@ -80,14 +90,14 @@ export default function Header({ onNavigate, onOpenModal }) {
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => {
-            if (link.hasDropdown) {
+            if (link.dropdownKey) {
               return (
                 <div
                   key={link.label}
                   className="relative"
                   onMouseEnter={() => {
                     cancelClose()
-                    setServicesOpen(true)
+                    setOpenMenu(link.dropdownKey)
                   }}
                 >
                   <a
@@ -108,7 +118,7 @@ export default function Header({ onNavigate, onOpenModal }) {
               <a
                 key={link.label}
                 href={link.path}
-                onMouseEnter={() => setServicesOpen(false)}
+                onMouseEnter={() => setOpenMenu(null)}
                 onClick={(e) => handleNavClick(e, link.path)}
                 className="text-sm font-medium text-[#4b5565] transition-colors duration-150 hover:text-[#111827]"
               >
@@ -156,8 +166,31 @@ export default function Header({ onNavigate, onOpenModal }) {
         </div>
       </div>
 
+      {/* Solutions Mega Menu */}
+      {openMenu === 'solutions' && (
+        <div className="hidden border-t border-[#111827]/8 bg-white py-6 lg:block">
+          <div className="mx-auto max-w-7xl px-8">
+            <div className="grid grid-cols-3 gap-3">
+              {SOLUTION_ROUTES.map((item) => (
+                <a
+                  key={item.path}
+                  href={item.path}
+                  onClick={(e) => handleNavClick(e, item.path)}
+                  className="rounded-xl bg-[#f5f7fa] p-4 transition-colors duration-150 hover:bg-[#eceff4]"
+                >
+                  <div className="text-sm font-medium text-[#111827]">
+                    {item.label}
+                  </div>
+                  <div className="mt-1 text-xs text-[#6b7487]">{item.desc}</div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Services Mega Menu */}
-      {servicesOpen && (
+      {openMenu === 'services' && (
         <div className="hidden border-t border-[#111827]/8 bg-white py-6 lg:block">
           <div className="mx-auto grid max-w-7xl grid-cols-3 gap-3 px-8">
             {SERVICE_ROUTES.map((item) => (
@@ -184,6 +217,32 @@ export default function Header({ onNavigate, onOpenModal }) {
             <div>
               <button
                 type="button"
+                onClick={() => setMobileSolutionsOpen((prev) => !prev)}
+                className="flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-[#111827] hover:bg-[#f5f7fa]"
+              >
+                <span>Solutions</span>
+                <span className="text-xs text-[#6b7487]">
+                  {mobileSolutionsOpen ? '−' : '+'}
+                </span>
+              </button>
+              {mobileSolutionsOpen && (
+                <div className="mt-1 grid gap-1 pl-3 sm:grid-cols-2">
+                  {SOLUTION_ROUTES.map((item) => (
+                    <a
+                      key={item.path}
+                      href={item.path}
+                      onClick={(e) => handleNavClick(e, item.path)}
+                      className="rounded-lg bg-[#f5f7fa] px-3 py-2 text-xs font-medium text-[#111827]"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div>
+              <button
+                type="button"
                 onClick={() => setMobileServicesOpen((prev) => !prev)}
                 className="flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-[#111827] hover:bg-[#f5f7fa]"
               >
@@ -207,7 +266,7 @@ export default function Header({ onNavigate, onOpenModal }) {
                 </div>
               )}
             </div>
-            {NAV_LINKS.filter((l) => !l.hasDropdown).map((link) => (
+            {NAV_LINKS.filter((l) => !l.dropdownKey).map((link) => (
               <a
                 key={link.label}
                 href={link.path}
@@ -218,18 +277,18 @@ export default function Header({ onNavigate, onOpenModal }) {
               </a>
             ))}
             <a
-              href="/contact-us"
-              onClick={(e) => handleNavClick(e, '/contact-us')}
+              href="/process"
+              onClick={(e) => handleNavClick(e, '/process')}
               className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#111827] hover:bg-[#f5f7fa]"
             >
-              Contact
+              Process
             </a>
             <a
-              href="/life-at-inceptives"
-              onClick={(e) => handleNavClick(e, '/life-at-inceptives')}
+              href="/testimonials"
+              onClick={(e) => handleNavClick(e, '/testimonials')}
               className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#111827] hover:bg-[#f5f7fa]"
             >
-              Careers &amp; Culture
+              Testimonials
             </a>
           </nav>
 

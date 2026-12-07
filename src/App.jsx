@@ -10,17 +10,27 @@ import ProcessSection from './components/ProcessSection'
 import ProjectEstimator from './components/ProjectEstimator'
 import ScheduleMeetingModal from './components/ScheduleMeetingModal'
 import ServicesBento from './components/ServicesBento'
+import SolutionsOverviewSection from './components/SolutionsOverviewSection'
 import TechStackMatrix from './components/TechStackMatrix'
 import TechStackWave from './components/TechStackWave'
 import TrustMarquee from './components/TrustMarquee'
 import WhyTrevotek from './components/WhyTrevotek'
 import { getServiceBySlug } from './data/servicesData'
+import { getSolutionBySlug } from './data/solutions'
 import { useDocumentMeta } from './utils/seoMeta'
 
 const CustomSoftwarePage = lazy(() => import('./pages/CustomSoftwarePage'))
 const SocialAutomationPage = lazy(() => import('./pages/SocialAutomationPage'))
 const SpecializedServicePage = lazy(() => import('./pages/SpecializedServicePage'))
 const ServiceDetailPage = lazy(() => import('./components/ServiceDetailPage'))
+
+const SolutionsOverviewPage = lazy(() => import('./pages/solutions/SolutionsOverviewPage'))
+const HealthcareSolutions = lazy(() => import('./pages/solutions/HealthcareSolutions'))
+const EducationSolutions = lazy(() => import('./pages/solutions/EducationSolutions'))
+const DigitalTechnology = lazy(() => import('./pages/solutions/DigitalTechnology'))
+const EngineeringSolutions = lazy(() => import('./pages/solutions/EngineeringSolutions'))
+const ProcurementSourcing = lazy(() => import('./pages/solutions/ProcurementSourcing'))
+const ProjectImplementation = lazy(() => import('./pages/solutions/ProjectImplementation'))
 
 const PortfolioPage = lazy(() =>
   import('./pages/CompanyPages').then((m) => ({ default: m.PortfolioPage }))
@@ -49,7 +59,21 @@ const SPECIALIZED_ROUTES = new Set([
   '/product-support',
 ])
 
+const SOLUTION_COMPONENTS = {
+  'healthcare-solutions': HealthcareSolutions,
+  'education-solutions': EducationSolutions,
+  'digital-technology': DigitalTechnology,
+  'engineering-solutions': EngineeringSolutions,
+  'procurement-sourcing': ProcurementSourcing,
+  'project-implementation': ProjectImplementation,
+}
+
 const PAGE_META = {
+  '/solutions': {
+    title: 'Integrated Global Solutions | Healthcare, Education, Digital & Procurement — TREVOTEK',
+    description:
+      'Explore Trevotek’s six integrated B2B and institutional solution practices: Healthcare, Education, Digital Technology, Engineering, Global Procurement, and Project Implementation.',
+  },
   '/custom-software-development': {
     title: 'Custom Software Development | Global Engineering — TREVOTEK',
     description: 'Enterprise custom software, SaaS, cloud modernization, ISO 27001, HIPAA, and global engineering.',
@@ -58,20 +82,28 @@ const PAGE_META = {
     title: 'Case Studies & Portfolio | TREVOTEK',
     description: 'Explore flagship Shopify, WordPress, PHP, React, Next.js, Fintech, and Mobile App case studies.',
   },
+  '/projects': {
+    title: 'Projects & Case Studies | TREVOTEK',
+    description: 'Explore flagship software, e-commerce, mobile, and institutional delivery case studies.',
+  },
   '/process': {
     title: 'Our Engineering Process | TREVOTEK',
     description: 'Dual-track agile sprints, automated QA, and zero-downtime CI/CD delivery pipelines.',
   },
   '/about-us': {
     title: 'About Us & Leadership | TREVOTEK',
-    description: 'Global digital transformation firm serving enterprises worldwide.',
+    description: 'Global solutions provider and digital engineering studio serving organizations worldwide.',
   },
   '/contact-us': {
     title: 'Contact & Free Consultation | TREVOTEK',
     description: 'Schedule a 30-minute discovery call or submit an NDA-protected project proposal.',
   },
+  '/contact': {
+    title: 'Contact & Free Consultation | TREVOTEK',
+    description: 'Schedule a 30-minute discovery call or submit an NDA-protected project proposal.',
+  },
   '/testimonials': {
-    title: 'Client Testimonials & 4.9★ Reviews | TREVOTEK',
+    title: 'Client Testimonials & Reviews | TREVOTEK',
     description: 'Verified Clutch, GoodFirms, and Google reviews across 150+ delivered software products.',
   },
   '/life-at-inceptives': {
@@ -85,8 +117,18 @@ const PAGE_META = {
   },
 }
 
+function normalizePath(pathname) {
+  if (!pathname || pathname === '/') return '/'
+  return pathname.endsWith('/') ? pathname.slice(0, -1) : pathname
+}
+
 function getSlugFromPath(pathname) {
   const match = pathname.match(/^\/services\/([^/]+)\/?$/)
+  return match ? match[1] : null
+}
+
+function getSolutionSlugFromPath(pathname) {
+  const match = pathname.match(/^\/solutions\/([^/]+)\/?$/)
   return match ? match[1] : null
 }
 
@@ -106,7 +148,7 @@ function App() {
 
   function navigate(targetPath) {
     if (targetPath.startsWith('#')) {
-      if (pathname !== '/') {
+      if (normalizePath(pathname) !== '/') {
         window.history.pushState({}, '', '/')
         setPathname('/')
         setTimeout(() => {
@@ -125,30 +167,58 @@ function App() {
     }
   }
 
-  const serviceSlug = getSlugFromPath(pathname)
+  const cleanPath = normalizePath(pathname)
+  const serviceSlug = getSlugFromPath(cleanPath)
   const activeService = serviceSlug ? getServiceBySlug(serviceSlug) : null
-  const staticMeta = PAGE_META[pathname]
+
+  const solutionSlug = getSolutionSlugFromPath(cleanPath)
+  const activeSolution = solutionSlug ? getSolutionBySlug(solutionSlug) : null
+
+  const staticMeta = PAGE_META[cleanPath]
 
   useDocumentMeta({
-    title: activeService
-      ? activeService.metaTitle
-      : staticMeta?.title ??
-        'TREVOTEK | Shopify, WordPress, HTML, CSS, PHP, React, Next.js & Mobile App Agency',
-    description: activeService
-      ? activeService.metaDescription
-      : staticMeta?.description ??
-        'TREVOTEK engineers custom Shopify, WordPress, HTML, CSS, PHP, Bootstrap, Tailwind CSS, React, Next.js, and Android & iOS mobile apps.',
-    keywords:
-      'Shopify, WordPress, HTML, CSS, PHP, Bootstrap, Tailwind CSS, React, Next.js, Android, iOS, Mobile App Development, Slow Motion UI, Java, Laravel',
-    path: pathname,
+    title: activeSolution
+      ? activeSolution.metaTitle
+      : activeService
+        ? activeService.metaTitle
+        : staticMeta?.title ??
+          'TREVOTEK | Global Solutions Provider — Healthcare, Education, Digital Technology & Engineering',
+    description: activeSolution
+      ? activeSolution.metaDescription
+      : activeService
+        ? activeService.metaDescription
+        : staticMeta?.description ??
+          'Trevotek is a global solutions provider delivering healthcare, education, digital technology, engineering, procurement & sourcing, and project implementation worldwide.',
+    keywords: activeSolution
+      ? [activeSolution.primaryKeyword, ...activeSolution.secondaryKeywords].join(', ')
+      : 'Global Solutions Provider, Healthcare Solutions, Education Solutions, Digital Technology, Engineering Solutions, Global Procurement Services, Project Implementation, Shopify, WordPress, React, Next.js, Mobile Apps',
+    path: activeSolution ? `/solutions/${activeSolution.slug}/` : cleanPath,
     service: activeService,
+    solution: activeSolution,
   })
 
   function renderMainContent() {
+    if (cleanPath === '/solutions') {
+      return (
+        <SolutionsOverviewPage
+          onNavigate={navigate}
+          onOpenModal={() => setMeetingModalOpen(true)}
+        />
+      )
+    }
+    if (activeSolution && SOLUTION_COMPONENTS[activeSolution.slug]) {
+      const SolutionPage = SOLUTION_COMPONENTS[activeSolution.slug]
+      return (
+        <SolutionPage
+          onNavigate={navigate}
+          onOpenModal={() => setMeetingModalOpen(true)}
+        />
+      )
+    }
     if (activeService) {
       return <ServiceDetailPage service={activeService} onNavigate={navigate} />
     }
-    if (pathname === '/custom-software-development') {
+    if (cleanPath === '/custom-software-development') {
       return (
         <CustomSoftwarePage
           onNavigate={navigate}
@@ -156,34 +226,34 @@ function App() {
         />
       )
     }
-    if (SPECIALIZED_ROUTES.has(pathname)) {
+    if (SPECIALIZED_ROUTES.has(cleanPath)) {
       return (
         <SpecializedServicePage
-          path={pathname}
+          path={cleanPath}
           onNavigate={navigate}
           onOpenModal={() => setMeetingModalOpen(true)}
         />
       )
     }
-    if (pathname === '/portfolio') {
+    if (cleanPath === '/portfolio' || cleanPath === '/projects') {
       return <PortfolioPage onOpenModal={() => setMeetingModalOpen(true)} />
     }
-    if (pathname === '/process') {
+    if (cleanPath === '/process') {
       return <ProcessPage />
     }
-    if (pathname === '/about-us') {
+    if (cleanPath === '/about-us') {
       return <AboutUsPage onOpenModal={() => setMeetingModalOpen(true)} />
     }
-    if (pathname === '/contact-us') {
+    if (cleanPath === '/contact-us' || cleanPath === '/contact') {
       return <ContactUsPage onOpenModal={() => setMeetingModalOpen(true)} />
     }
-    if (pathname === '/testimonials') {
+    if (cleanPath === '/testimonials') {
       return <TestimonialsPage />
     }
-    if (pathname === '/life-at-inceptives') {
+    if (cleanPath === '/life-at-inceptives') {
       return <CareersPage onOpenModal={() => setMeetingModalOpen(true)} />
     }
-    if (pathname === '/social-automation') {
+    if (cleanPath === '/social-automation') {
       return <SocialAutomationPage />
     }
 
@@ -192,6 +262,7 @@ function App() {
         <Hero />
         <TechStackWave />
         <TrustMarquee />
+        <SolutionsOverviewSection onNavigate={navigate} />
         <ServicesBento onNavigate={navigate} />
         <IndustriesSection onOpenModal={() => setMeetingModalOpen(true)} />
         <TechStackMatrix />
