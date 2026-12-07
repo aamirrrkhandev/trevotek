@@ -133,7 +133,7 @@ const CUSTOM_FAQS = [
   },
 ]
 
-export default function CustomSoftwarePage({ onNavigate, onOpenModal }) {
+export default function CustomSoftwarePage({ onOpenModal }) {
   const [activeSectorId, setActiveSectorId] = useState(INDUSTRY_SECTORS[0].id)
   const [openFaq, setOpenFaq] = useState(0)
 
@@ -163,13 +163,14 @@ export default function CustomSoftwarePage({ onNavigate, onOpenModal }) {
               ecosystems from Business Bay, Dubai for global market leaders.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <button
-                type="button"
-                onClick={() => onNavigate('/contact-us')}
-                className="cursor-pointer rounded-full bg-[#4461A9] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#365091]"
+              <a
+                href="https://leads.trevotek.com/free-audit"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center rounded-full bg-[#4461A9] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#365091]"
               >
                 Request a Custom Software Proposal
-              </button>
+              </a>
               <button
                 type="button"
                 onClick={onOpenModal}

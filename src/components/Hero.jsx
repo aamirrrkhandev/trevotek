@@ -168,7 +168,9 @@ export default function Hero() {
           {/* Cell 1: GET STARTED Pill Button */}
           <div className="flex items-center py-7 sm:pr-6">
             <a
-              href="#estimator"
+              href="https://leads.trevotek.com/free-audit"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full bg-[#131314] px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-all duration-200 hover:bg-gradient-to-r hover:from-[#2b4eff] hover:to-[#9b2cff]"
             >
               GET STARTED

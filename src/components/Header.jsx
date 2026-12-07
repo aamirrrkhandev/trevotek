@@ -129,8 +129,9 @@ export default function Header({ onNavigate, onOpenModal }) {
           </button>
 
           <a
-            href="/contact-us"
-            onClick={(e) => handleNavClick(e, '/contact-us')}
+            href="https://leads.trevotek.com/free-audit"
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden rounded-full bg-[#4461A9] px-5 py-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#365091] md:inline-flex"
           >
             Get Proposal
@@ -236,8 +237,10 @@ export default function Header({ onNavigate, onOpenModal }) {
               Schedule Call
             </button>
             <a
-              href="/contact-us"
-              onClick={(e) => handleNavClick(e, '/contact-us')}
+              href="https://leads.trevotek.com/free-audit"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
               className="flex items-center justify-center rounded-full bg-[#4461A9] px-4 py-2.5 text-xs font-semibold text-white"
             >
               Get Proposal

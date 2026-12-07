@@ -314,7 +314,9 @@ export default function CaseStudies() {
             </ul>
             <div className="mt-6 flex items-center justify-between">
               <a
-                href="#estimator"
+                href="https://leads.trevotek.com/free-audit"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setSelected(null)}
                 className="rounded-full bg-gradient-to-r from-[#2b4eff] to-[#9b2cff] px-5 py-2.5 text-sm font-semibold text-white"
               >

@@ -1,6 +1,6 @@
 import { SPECIALIZED_PAGES } from '../data/pagesData'
 
-export default function SpecializedServicePage({ path, onNavigate, onOpenModal }) {
+export default function SpecializedServicePage({ path, onOpenModal }) {
   const page = SPECIALIZED_PAGES[path] ?? SPECIALIZED_PAGES['/mobile-app-development']
 
   return (
@@ -28,13 +28,14 @@ export default function SpecializedServicePage({ path, onNavigate, onOpenModal }
               >
                 Book Discovery Call
               </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('/contact-us')}
-                className="cursor-pointer rounded-full bg-[#F7F9FD] px-7 py-3.5 text-sm font-semibold text-[#16233F] hover:bg-[#E8EDF5]"
+              <a
+                href="https://leads.trevotek.com/free-audit"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center rounded-full bg-[#F7F9FD] px-7 py-3.5 text-sm font-semibold text-[#16233F] hover:bg-[#E8EDF5]"
               >
                 Request Proposal →
-              </button>
+              </a>
             </div>
           </div>
 
