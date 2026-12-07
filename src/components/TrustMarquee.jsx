@@ -1,31 +1,31 @@
 const PARTNERS = [
-  'PRIMEVAULT GCC',
-  'DESERT BLOOM',
-  'AL NOOR GROUP',
-  'EMIRATES FINTECH',
-  'THELOGOCRAFT',
-  'GULF PRIME REALTY',
-  'DUBAI COMMERCE',
-  'APEX HEALTH GLOBAL',
+  'PrimeVault',
+  'Desert Bloom',
+  'Al Noor Group',
+  'Emirates FinTech',
+  'TheLogoCraft',
+  'Gulf Prime Realty',
+  'Apex Health Global',
+  'Commerce Hub',
 ]
 
 export default function TrustMarquee() {
   return (
-    <section className="bg-[#fafbfd] py-10">
+    <section className="bg-[#f5f7fa] py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5f6368] sm:text-xs">
-          TRUSTED BY 150+ FAST-GROWING ENTERPRISES &amp; VC-BACKED DISRUPTORS WORLDWIDE
+        <p className="text-center text-xs text-[#6b7487] sm:text-sm">
+          Selected organizations we have engineered software for worldwide
         </p>
       </div>
 
-      <div className="marquee-wrapper relative mt-7 overflow-hidden">
+      <div className="marquee-wrapper relative mt-6 overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#fafbfd] to-transparent sm:w-32"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#f5f7fa] to-transparent sm:w-32"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#fafbfd] to-transparent sm:w-32"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#f5f7fa] to-transparent sm:w-32"
         />
 
         <div className="animate-marquee flex w-max items-center">
@@ -38,7 +38,7 @@ export default function TrustMarquee() {
               {PARTNERS.map((brand) => (
                 <span
                   key={`${loopIndex}-${brand}`}
-                  className="cursor-default text-base font-extrabold tracking-[0.12em] text-[#131314] opacity-55 transition duration-300 hover:opacity-100 sm:text-lg"
+                  className="cursor-default text-base font-medium tracking-[-0.01em] text-[#4b5565] transition-colors duration-150 hover:text-[#111827] sm:text-lg"
                 >
                   {brand}
                 </span>

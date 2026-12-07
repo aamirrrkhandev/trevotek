@@ -2,17 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 import logoImg from '../assets/logo.png'
 
 const SERVICE_ROUTES = [
-  { label: 'Custom Software Development', desc: 'Enterprise SaaS, APIs & Cloud', path: '/custom-software-development' },
+  { label: 'Custom Software Development', desc: 'SaaS platforms, APIs & cloud systems', path: '/custom-software-development' },
   { label: 'Mobile App Development', desc: 'iOS, Android, Flutter & React Native', path: '/mobile-app-development' },
   { label: 'WordPress Development', desc: 'Custom themes & WooCommerce', path: '/services/wordpress-development' },
-  { label: 'Shopify Development', desc: 'Shopify Plus & Headless Commerce', path: '/services/shopify-development' },
+  { label: 'Shopify Development', desc: 'Shopify Plus & headless commerce', path: '/services/shopify-development' },
   { label: 'PHP & Laravel Systems', desc: 'Custom portals & REST APIs', path: '/services/php-development' },
   { label: 'Java Enterprise', desc: 'Spring Boot & Kafka microservices', path: '/services/java-development' },
-  { label: 'React & Next.js', desc: 'Fast SPAs & SEO web platforms', path: '/services/react-development' },
-  { label: 'AI & Intelligent Automation', desc: 'LLMs, RAG pipelines & AI agents', path: '/ai-development-services' },
+  { label: 'React & Next.js', desc: 'Fast web apps & technical SEO', path: '/services/react-development' },
+  { label: 'AI & Intelligent Automation', desc: 'LLMs, RAG pipelines & workflow agents', path: '/ai-development-services' },
   { label: 'Blockchain & Web3', desc: 'Smart contracts, DeFi & dApps', path: '/blockchain-development' },
   { label: 'Product Strategy', desc: 'Discovery sprints & MVP roadmaps', path: '/product-strategy' },
-  { label: 'Product Support (24/7)', desc: 'Managed SLA, DevOps & tuning', path: '/product-support' },
+  { label: 'Product Support', desc: 'Managed SLA, DevOps & monitoring', path: '/product-support' },
 ]
 
 const NAV_LINKS = [
@@ -39,7 +39,7 @@ export default function Header({ onNavigate, onOpenModal }) {
 
   function scheduleClose() {
     cancelClose()
-    closeTimerRef.current = setTimeout(() => setServicesOpen(false), 120)
+    closeTimerRef.current = setTimeout(() => setServicesOpen(false), 140)
   }
 
   useEffect(() => () => cancelClose(), [])
@@ -55,14 +55,14 @@ export default function Header({ onNavigate, onOpenModal }) {
     <header
       onMouseEnter={cancelClose}
       onMouseLeave={scheduleClose}
-      className="sticky top-0 z-50 w-full border-b border-[#E8EDF5] bg-white/90 backdrop-blur-md"
+      className="sticky top-0 z-50 w-full border-b border-[#111827]/8 bg-white/95 backdrop-blur-sm"
     >
-      <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Preserved Bold TREVOTEK Logo */}
         <a
           href="/"
           onClick={(e) => handleNavClick(e, '/')}
-          className="flex items-center gap-[5px] text-[#16233F] no-underline focus:outline-none"
+          className="flex items-center gap-[5px] text-[#111827] no-underline focus:outline-none"
         >
           <img
             src={logoImg}
@@ -93,11 +93,11 @@ export default function Header({ onNavigate, onOpenModal }) {
                   <a
                     href={link.path}
                     onClick={(e) => handleNavClick(e, link.path)}
-                    className="inline-flex items-center gap-1 py-2 text-[14.5px] font-medium text-[#16233F] transition-colors hover:text-[#4461A9]"
+                    className="inline-flex items-center gap-1 py-2 text-sm font-medium text-[#111827] transition-colors duration-150 hover:text-[#2b4eff]"
                   >
                     <span>{link.label}</span>
-                    <svg className="h-3.5 w-3.5 text-[#5F6E8A]" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                      <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    <svg className="h-3.5 w-3.5 text-[#6b7487]" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </a>
                 </div>
@@ -110,7 +110,7 @@ export default function Header({ onNavigate, onOpenModal }) {
                 href={link.path}
                 onMouseEnter={() => setServicesOpen(false)}
                 onClick={(e) => handleNavClick(e, link.path)}
-                className="text-[14.5px] font-medium text-[#475569] transition-colors hover:text-[#4461A9]"
+                className="text-sm font-medium text-[#4b5565] transition-colors duration-150 hover:text-[#111827]"
               >
                 {link.label}
               </a>
@@ -119,50 +119,58 @@ export default function Header({ onNavigate, onOpenModal }) {
         </nav>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onOpenModal}
-            className="hidden cursor-pointer rounded-full bg-[#F7F9FD] px-4 py-2 text-[13.5px] font-semibold text-[#16233F] transition-colors hover:bg-[#E8EDF5] sm:inline-flex"
+            className="hidden h-9 cursor-pointer items-center rounded-lg bg-[#f5f7fa] px-4 text-sm font-medium text-[#111827] transition-colors duration-150 hover:bg-[#eceff4] active:scale-[0.98] sm:inline-flex"
           >
-            Schedule Call
+            Schedule call
           </button>
 
           <a
             href="https://leads.trevotek.com/free-audit"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden rounded-full bg-[#4461A9] px-5 py-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#365091] md:inline-flex"
+            className="hidden h-9 items-center rounded-lg bg-[#111827] px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#2b4eff] active:scale-[0.98] md:inline-flex"
           >
-            Get Proposal
+            Get proposal
           </a>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle menu"
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#F7F9FD] text-[#16233F] lg:hidden"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg bg-[#f5f7fa] text-[#111827] transition-colors duration-150 hover:bg-[#eceff4] lg:hidden"
           >
-            {mobileOpen ? '✕' : '☰'}
+            {mobileOpen ? (
+              <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            )}
           </button>
         </div>
       </div>
 
       {/* Services Mega Menu */}
       {servicesOpen && (
-        <div className="hidden border-t border-[#E8EDF5] bg-white py-8 lg:block">
-          <div className="mx-auto grid max-w-7xl grid-cols-3 gap-4 px-8">
+        <div className="hidden border-t border-[#111827]/8 bg-white py-6 lg:block">
+          <div className="mx-auto grid max-w-7xl grid-cols-3 gap-3 px-8">
             {SERVICE_ROUTES.map((item) => (
               <a
                 key={item.path}
                 href={item.path}
                 onClick={(e) => handleNavClick(e, item.path)}
-                className="rounded-2xl bg-[#F7F9FD] p-4 transition-colors hover:bg-[#EEF2FA]"
+                className="rounded-xl bg-[#f5f7fa] p-4 transition-colors duration-150 hover:bg-[#eceff4]"
               >
-                <div className="text-[14.5px] font-bold text-[#16233F]">
+                <div className="text-sm font-medium text-[#111827]">
                   {item.label}
                 </div>
-                <div className="mt-1 text-xs text-[#5F6E8A]">{item.desc}</div>
+                <div className="mt-1 text-xs text-[#6b7487]">{item.desc}</div>
               </a>
             ))}
           </div>
@@ -171,16 +179,16 @@ export default function Header({ onNavigate, onOpenModal }) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="max-h-[calc(100vh-74px)] overflow-y-auto border-t border-[#E8EDF5] bg-white px-4 pb-6 pt-3 lg:hidden">
+        <div className="max-h-[calc(100vh-64px)] overflow-y-auto border-t border-[#111827]/8 bg-white px-4 pb-6 pt-3 lg:hidden">
           <nav className="flex flex-col gap-1">
             <div>
               <button
                 type="button"
                 onClick={() => setMobileServicesOpen((prev) => !prev)}
-                className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-[#16233F] hover:bg-[#F7F9FD]"
+                className="flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-[#111827] hover:bg-[#f5f7fa]"
               >
                 <span>Services</span>
-                <span className="text-xs text-[#5F6E8A]">
+                <span className="text-xs text-[#6b7487]">
                   {mobileServicesOpen ? '−' : '+'}
                 </span>
               </button>
@@ -191,7 +199,7 @@ export default function Header({ onNavigate, onOpenModal }) {
                       key={item.path}
                       href={item.path}
                       onClick={(e) => handleNavClick(e, item.path)}
-                      className="rounded-xl bg-[#F7F9FD] px-3 py-2 text-xs font-medium text-[#16233F]"
+                      className="rounded-lg bg-[#f5f7fa] px-3 py-2 text-xs font-medium text-[#111827]"
                     >
                       {item.label}
                     </a>
@@ -204,7 +212,7 @@ export default function Header({ onNavigate, onOpenModal }) {
                 key={link.label}
                 href={link.path}
                 onClick={(e) => handleNavClick(e, link.path)}
-                className="rounded-xl px-3 py-2.5 text-sm font-semibold text-[#16233F] hover:bg-[#F7F9FD]"
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#111827] hover:bg-[#f5f7fa]"
               >
                 {link.label}
               </a>
@@ -212,14 +220,14 @@ export default function Header({ onNavigate, onOpenModal }) {
             <a
               href="/contact-us"
               onClick={(e) => handleNavClick(e, '/contact-us')}
-              className="rounded-xl px-3 py-2.5 text-sm font-semibold text-[#16233F] hover:bg-[#F7F9FD]"
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#111827] hover:bg-[#f5f7fa]"
             >
-              Contact Us
+              Contact
             </a>
             <a
               href="/life-at-inceptives"
               onClick={(e) => handleNavClick(e, '/life-at-inceptives')}
-              className="rounded-xl px-3 py-2.5 text-sm font-semibold text-[#16233F] hover:bg-[#F7F9FD]"
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#111827] hover:bg-[#f5f7fa]"
             >
               Careers &amp; Culture
             </a>
@@ -232,18 +240,18 @@ export default function Header({ onNavigate, onOpenModal }) {
                 setMobileOpen(false)
                 onOpenModal()
               }}
-              className="cursor-pointer rounded-full bg-[#F7F9FD] px-4 py-2.5 text-xs font-semibold text-[#16233F]"
+              className="h-10 cursor-pointer rounded-lg bg-[#f5f7fa] px-4 text-xs font-medium text-[#111827]"
             >
-              Schedule Call
+              Schedule call
             </button>
             <a
               href="https://leads.trevotek.com/free-audit"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-center rounded-full bg-[#4461A9] px-4 py-2.5 text-xs font-semibold text-white"
+              className="flex h-10 items-center justify-center rounded-lg bg-[#111827] px-4 text-xs font-medium text-white"
             >
-              Get Proposal
+              Get proposal
             </a>
           </div>
         </div>

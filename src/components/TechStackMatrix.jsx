@@ -283,17 +283,18 @@ export default function TechStackMatrix() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <h2 className="text-3xl font-bold leading-[1.15] tracking-[-0.03em] text-[#131314] sm:text-[40px]">
-              Our Full-Stack
+            <p className="text-sm font-medium text-[#2b4eff]">Technology</p>
+            <h2 className="mt-2 text-3xl font-medium leading-[1.12] tracking-[-0.03em] text-[#111827] sm:text-[40px]">
+              Full-stack tools selected
               <br />
-              Development Tech Stack
+              for each product
             </h2>
           </div>
 
-          <p className="max-w-xl text-sm leading-relaxed text-[#5f6368] sm:text-[15.5px] lg:col-span-6">
+          <p className="max-w-xl text-sm leading-relaxed text-[#4b5565] sm:text-[15px] lg:col-span-6 lg:pt-6">
             Our custom software engineering services use proven programming
             languages, frameworks, SDKs, cloud platforms, databases, and AI tools
-            selected around each product&apos;s requirements.
+            matched to your product&apos;s scale and roadmap.
           </p>
         </div>
 
@@ -306,10 +307,10 @@ export default function TechStackMatrix() {
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-[13px] ${
+                className={`h-9 cursor-pointer rounded-lg px-4 text-sm font-medium transition-colors duration-150 ${
                   isActive
-                    ? 'bg-[#131314] text-white'
-                    : 'bg-[#f5f6f8] text-[#444746] hover:bg-[#eceef2] hover:text-[#131314]'
+                    ? 'bg-[#111827] text-white'
+                    : 'bg-[#f5f7fa] text-[#4b5565] hover:bg-[#eceff4] hover:text-[#111827]'
                 }`}
               >
                 {tab}
@@ -319,16 +320,16 @@ export default function TechStackMatrix() {
         </div>
 
         {/* 5-Column Monochrome-to-Color Brand Logos */}
-        <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-7 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
           {visibleItems.map((tech) => (
             <div
               key={tech.name}
-              className="group flex cursor-pointer items-center gap-3.5 py-1"
+              className="group flex cursor-pointer items-center gap-3 py-1.5"
             >
-              <span className="shrink-0 grayscale contrast-125 opacity-80 transition-all duration-300 group-hover:scale-110 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100">
+              <span className="shrink-0 grayscale opacity-75 transition-[filter,opacity] duration-200 group-hover:grayscale-0 group-hover:opacity-100">
                 <TechLogo name={tech.name} />
               </span>
-              <span className="text-[14.5px] font-medium text-[#1f1f1f] transition-colors duration-200 group-hover:text-[#131314]">
+              <span className="text-sm font-medium text-[#4b5565] transition-colors duration-150 group-hover:text-[#111827]">
                 {tech.name}
               </span>
             </div>

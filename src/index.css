@@ -2,6 +2,16 @@
 
 @theme {
   --font-sans: 'Google Sans Flex', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-ink-bg: #ffffff;
+  --color-ink-surface: #f5f7fa;
+  --color-ink-raised: #eceff4;
+  --color-ink-hairline: rgba(17, 24, 39, 0.08);
+  --color-ink-primary: #111827;
+  --color-ink-secondary: #4b5565;
+  --color-ink-muted: #6b7487;
+  --color-accent: #2b4eff;
+  --color-accent-hover: #1f3ed9;
+  --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -11,7 +21,7 @@
   }
 
   body {
-    @apply bg-white font-sans text-[#16233F] antialiased selection:bg-[#4461A9]/15 selection:text-[#16233F];
+    @apply bg-white font-sans text-[#111827] antialiased selection:bg-[#2b4eff]/15 selection:text-[#111827];
     overflow-x: clip;
   }
 }
@@ -26,7 +36,7 @@
 }
 
 .animate-marquee {
-  animation: marqueeScroll 32s linear infinite;
+  animation: marqueeScroll 36s linear infinite;
   will-change: transform;
 }
 

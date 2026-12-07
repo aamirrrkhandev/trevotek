@@ -3,16 +3,16 @@ import serviceUiUxImg from '../assets/service-uiux.jpg'
 import serviceWebMobileImg from '../assets/service-web-mobile.jpg'
 
 const PLATFORMS = [
-  { id: 'facebook', name: 'Facebook', handle: '@trevotek.official', color: '#1877F2' },
-  { id: 'instagram', name: 'Instagram', handle: '@trevotek.hq', color: '#E4405F' },
-  { id: 'tiktok', name: 'TikTok', handle: '@trevotek.ai', color: '#131314' },
-  { id: 'x', name: 'X (Twitter)', handle: '@trevotek', color: '#0F172A' },
+  { id: 'facebook', name: 'Facebook', handle: '@trevotek.official' },
+  { id: 'instagram', name: 'Instagram', handle: '@trevotek.hq' },
+  { id: 'tiktok', name: 'TikTok', handle: '@trevotek.ai' },
+  { id: 'x', name: 'X (Twitter)', handle: '@trevotek' },
 ]
 
 const PLANS = [
-  { id: 'starter', name: 'Starter', price: '$19/mo', posts: '60 scheduled posts/mo' },
-  { id: 'pro', name: 'Pro AI Agent', price: '$29/mo', posts: 'Unlimited posts + AI Image & Hashtags' },
-  { id: 'agency', name: 'Agency Scale', price: '$79/mo', posts: '10 brands + Team seats' },
+  { id: 'starter', name: 'Starter', price: '$19/mo', posts: '60 scheduled posts per month' },
+  { id: 'pro', name: 'Pro AI Agent', price: '$29/mo', posts: 'Unlimited posts, AI visuals and hashtags' },
+  { id: 'agency', name: 'Agency Scale', price: '$79/mo', posts: '10 brands and team seats' },
 ]
 
 export default function SocialAutomationPage() {
@@ -25,12 +25,12 @@ export default function SocialAutomationPage() {
     x: false,
   })
   const [promptText, setPromptText] = useState(
-    'Launch post for our new e-commerce website & mobile app development service'
+    'Launch post for our new e-commerce website and mobile app development service'
   )
   const [generatedPost, setGeneratedPost] = useState({
     caption:
-      'Turn visitors into loyal buyers with custom Shopify, WordPress & Mobile Apps built for sub-second speed. Ready to scale your brand worldwide?',
-    hashtags: '#WebDevelopment #ShopifyExperts #MobileAppDesign #ReactJS #DigitalGrowth #TREVOTEK',
+      'Turn store visits into repeat orders with custom Shopify, WordPress, and mobile apps engineered for fast load times.',
+    hashtags: '#WebDevelopment #Shopify #MobileApps #ReactJS #DigitalGrowth #TREVOTEK',
   })
   const [scheduleDate, setScheduleDate] = useState('2026-12-05T10:00')
   const [publishStatus, setPublishStatus] = useState('')
@@ -53,21 +53,21 @@ export default function SocialAutomationPage() {
   }
 
   function handleAiGenerate() {
-    const cleanPrompt = promptText.trim() || 'custom software & AI growth'
+    const cleanPrompt = promptText.trim() || 'custom software and AI engineering'
     setGeneratedPost({
-      caption: `Unlock faster growth with ${cleanPrompt}. Designed for high conversion, clean UX, and global performance with TREVOTEK AI.`,
-      hashtags: '#TrendingNow #DigitalAgency #AIAutomation #NextJS #Shopify #WordPress #TREVOTEK',
+      caption: `Ship faster with ${cleanPrompt}. Built for clear UX, measurable conversion, and reliable performance with Trevotek.`,
+      hashtags: '#DigitalAgency #AIAutomation #NextJS #Shopify #WordPress #TREVOTEK',
     })
-    setPublishStatus('AI Agent generated high-ranking caption, hashtags & visual.')
+    setPublishStatus('Draft caption, hashtags, and visual updated.')
   }
 
   function handleOneClickPublish() {
     const activeNames = PLATFORMS.filter((p) => connected[p.id]).map((p) => p.name)
     if (!activeNames.length) {
-      setPublishStatus('Please connect at least one platform first.')
+      setPublishStatus('Connect at least one social platform first.')
       return
     }
-    setPublishStatus(`Published in 1 click to ${activeNames.join(', ')}!`)
+    setPublishStatus(`Published to ${activeNames.join(', ')}.`)
   }
 
   function handleSchedulePost() {
@@ -84,24 +84,21 @@ export default function SocialAutomationPage() {
   }
 
   return (
-    <div className="bg-white text-[#16233F]">
-      {/* 1. HERO SECTION (Matching Image 1 Design) */}
-      <section className="overflow-hidden bg-white pb-10 pt-14 sm:pt-20">
+    <div className="bg-white text-[#111827]">
+      {/* 1. HERO SECTION */}
+      <section className="overflow-hidden bg-white pb-16 pt-14 sm:pt-20">
         <div className="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="mx-auto max-w-4xl text-[clamp(32px,5vw,58px)] font-extrabold leading-[1.08] tracking-[-0.035em] text-[#131314]">
-            The Future of Social{' '}
-            <span className="bg-gradient-to-r from-[#2b4eff] via-[#6d28d9] to-[#9b2cff] bg-clip-text text-transparent">
-              Subscriptions
-            </span>
+          <p className="text-sm font-medium text-[#2b4eff]">Social AI Hub</p>
+          <h1 className="mx-auto mt-3 max-w-3xl text-[clamp(34px,4.8vw,56px)] font-medium leading-[1.06] tracking-[-0.03em] text-[#111827]">
+            Publish and schedule every social channel from one workspace
           </h1>
 
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#5f6368] sm:text-lg">
-            Publish to Facebook, Instagram, TikTok &amp; X in <strong>1 click</strong>,
-            generate AI images &amp; ranking hashtags from a single prompt, and
-            schedule your entire month from one dashboard.
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#4b5565] sm:text-lg">
+            Publish to Facebook, Instagram, TikTok, and X in one click,
+            generate post visuals and hashtags from a single prompt, and
+            schedule your monthly calendar in one place.
           </p>
 
-          {/* Centered Email Capture + Get Started */}
           <form
             onSubmit={handleHeroStart}
             className="mx-auto mt-8 flex max-w-md flex-col gap-2.5 sm:flex-row"
@@ -110,107 +107,107 @@ export default function SocialAutomationPage() {
               type="email"
               value={heroEmail}
               onChange={(e) => setHeroEmail(e.target.value)}
-              placeholder="Your email address"
-              className="flex-1 rounded-xl bg-[#f5f6f8] px-4 py-3.5 text-sm text-[#131314] outline-none placeholder:text-[#80868b]"
+              placeholder="Work email"
+              className="h-11 flex-1 rounded-lg bg-[#f5f7fa] px-4 text-sm text-[#111827] outline-none placeholder:text-[#6b7487]"
             />
             <button
               type="submit"
-              className="cursor-pointer rounded-xl bg-[#131314] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-gradient-to-r hover:from-[#2b4eff] hover:to-[#9b2cff]"
+              className="h-11 cursor-pointer rounded-lg bg-[#2b4eff] px-6 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1f3ed9]"
             >
-              Get Started
+              Get started
             </button>
           </form>
-          <p className="mt-2.5 text-xs text-[#80868b]">
-            *Connect Facebook, Instagram &amp; TikTok in 60 seconds · Cancel anytime.
+          <p className="mt-2.5 text-xs text-[#6b7487]">
+            Connect Facebook, Instagram, and TikTok in under a minute. Cancel anytime.
           </p>
 
-          {/* Centered Phone Mockup + Floating Pastel Cards (Matching Image 1) */}
-          <div className="relative mx-auto mt-12 max-w-4xl pb-4 pt-4">
-            <div className="grid items-center gap-6 md:grid-cols-12">
-              {/* Left Floating Pastel Cards */}
+          {/* Product Preview Grid */}
+          <div className="mx-auto mt-12 max-w-4xl">
+            <div className="grid items-center gap-4 md:grid-cols-12">
               <div className="flex flex-col gap-4 md:col-span-4 md:items-end">
-                <div className="w-full max-w-[230px] rounded-2xl bg-[#6DD5FA]/35 p-5 text-left">
-                  <div className="text-lg">✨</div>
-                  <div className="mt-2 text-sm font-bold text-[#131314]">
-                    1-Click Multi-Publish
+                <div className="w-full rounded-2xl bg-[#f5f7fa] p-5 text-left">
+                  <svg className="h-5 w-5 text-[#2b4eff]" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <div className="mt-3 text-sm font-medium text-[#111827]">
+                    1-click multi-publish
                   </div>
-                  <p className="mt-1 text-xs text-[#444746]">
-                    Post simultaneously to Facebook, Instagram &amp; TikTok.
+                  <p className="mt-1 text-xs leading-relaxed text-[#4b5565]">
+                    Post simultaneously to Facebook, Instagram, and TikTok.
                   </p>
                 </div>
 
-                <div className="w-full max-w-[230px] rounded-2xl bg-[#FEF08A]/70 p-5 text-left">
-                  <div className="text-xs font-bold text-[#131314]">
-                    AI Hashtag &amp; SEO Agent
+                <div className="w-full rounded-2xl bg-[#f5f7fa] p-5 text-left">
+                  <div className="text-sm font-medium text-[#111827]">
+                    AI hashtag &amp; copy assistant
                   </div>
-                  <p className="mt-1 text-[11px] text-[#444746]">
-                    Prompt → Viral copy, ranking keywords &amp; AI images.
+                  <p className="mt-1 text-xs leading-relaxed text-[#4b5565]">
+                    Turn one brief into captions, relevant keywords, and post visuals.
                   </p>
-                  <span className="mt-3 inline-block rounded-full bg-[#131314] px-3 py-1 text-[10px] font-semibold text-white">
-                    Auto-Ranking
-                  </span>
                 </div>
               </div>
 
               {/* Center Smartphone Feed Mockup */}
-              <div className="mx-auto w-full max-w-[280px] rounded-[34px] bg-[#131314] p-3 text-left text-white md:col-span-4">
-                <div className="rounded-[26px] bg-white p-4 text-[#131314]">
-                  <div className="flex items-center justify-between text-xs font-bold">
-                    <span>TREVOTEK AI</span>
-                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] text-emerald-700">
-                      Live
+              <div className="mx-auto w-full max-w-[280px] rounded-[28px] bg-[#111827] p-3 text-left text-white md:col-span-4">
+                <div className="rounded-[20px] bg-white p-4 text-[#111827]">
+                  <div className="flex items-center justify-between text-xs font-medium">
+                    <span>Trevotek Social</span>
+                    <span className="rounded-md bg-[#f5f7fa] px-2 py-0.5 text-[11px] text-[#16a34a]">
+                      Active
                     </span>
                   </div>
 
-                  <div className="mt-3 rounded-2xl bg-[#131314] p-3.5 text-white">
-                    <div className="text-[11px] text-slate-300">
-                      AI Agent Ready · 3 Platforms Linked
+                  <div className="mt-3 rounded-xl bg-[#111827] p-3.5 text-white">
+                    <div className="text-[11px] text-white/65">
+                      3 platforms linked
                     </div>
-                    <div className="mt-1 text-xs font-semibold">
-                      Scheduled 24 posts this month
+                    <div className="mt-1 text-xs font-medium tabular-nums">
+                      24 posts scheduled this month
                     </div>
                   </div>
 
-                  <div className="mt-4 text-xs font-bold text-[#131314]">
-                    Latest Feed
+                  <div className="mt-4 text-xs font-medium text-[#111827]">
+                    Recent queue
                   </div>
                   <div className="mt-2 space-y-2">
-                    <div className="rounded-xl bg-[#f7f8fa] p-2.5">
-                      <div className="text-[11px] font-bold">Instagram + TikTok Reel</div>
-                      <div className="text-[10px] text-[#5f6368]">
-                        Published via 1-Click · #WebDev
+                    <div className="rounded-lg bg-[#f5f7fa] p-2.5">
+                      <div className="text-xs font-medium">Instagram + TikTok Reel</div>
+                      <div className="text-[11px] text-[#6b7487]">
+                        Published · #WebDev
                       </div>
                     </div>
-                    <div className="rounded-xl bg-[#f7f8fa] p-2.5">
-                      <div className="text-[11px] font-bold">Facebook Campaign</div>
-                      <div className="text-[10px] text-[#5f6368]">
-                        AI Image + Trending Keywords
+                    <div className="rounded-lg bg-[#f5f7fa] p-2.5">
+                      <div className="text-xs font-medium">Facebook Campaign</div>
+                      <div className="text-[11px] text-[#6b7487]">
+                        Visual + search keywords
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Right Floating Pastel Card */}
               <div className="flex flex-col gap-4 md:col-span-4 md:items-start">
-                <div className="w-full max-w-[235px] rounded-2xl bg-[#F5D0FE]/55 p-5 text-left">
-                  <div className="text-sm font-bold text-[#131314]">
-                    ⚡ Pro Monthly Pack
+                <div className="w-full rounded-2xl bg-[#f5f7fa] p-5 text-left">
+                  <svg className="h-5 w-5 text-[#2b4eff]" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <rect x="3" y="4.5" width="14" height="11" rx="2" stroke="currentColor" strokeWidth="1.5" />
+                    <path d="M3 8.5h14" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
+                  <div className="mt-3 text-sm font-medium text-[#111827]">
+                    Pro monthly plan
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#444746]">
-                    Connect your card once for unlimited AI posts, images &amp;
-                    scheduling.
+                  <p className="mt-1 text-xs leading-relaxed text-[#4b5565]">
+                    Connect your card once for unlimited AI drafts, visuals, and scheduling.
                   </p>
-                  <div className="mt-3 text-sm font-extrabold text-[#131314]">
+                  <div className="mt-3 text-base font-medium tabular-nums text-[#111827]">
                     $29 / month
                   </div>
                 </div>
 
                 <a
                   href="#social-dashboard"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#f5f6f8] px-5 py-2.5 text-xs font-bold text-[#131314] hover:bg-[#e5e7eb]"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#111827] px-5 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#2b4eff]"
                 >
-                  <span>Open Dashboard →</span>
+                  <span>Open dashboard →</span>
                 </a>
               </div>
             </div>
@@ -218,45 +215,43 @@ export default function SocialAutomationPage() {
         </div>
       </section>
 
-      {/* 2. INTERACTIVE DASHBOARD & SUBSCRIPTION SECTION (Matching Image 2) */}
-      <section id="social-dashboard" className="bg-[#f4f8fd] py-20">
+      {/* 2. INTERACTIVE DASHBOARD & SUBSCRIPTION SECTION */}
+      <section id="social-dashboard" className="bg-[#f5f7fa] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-end gap-6 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <h2 className="text-[clamp(28px,3.5vw,44px)] font-bold leading-[1.12] tracking-[-0.03em] text-[#131314]">
-                Create, schedule, and publish across every social channel.
+              <h2 className="text-[clamp(28px,3.5vw,40px)] font-medium leading-[1.12] tracking-[-0.03em] text-[#111827]">
+                Create, schedule, and publish across every social channel
               </h2>
             </div>
             <div className="lg:col-span-6">
-              <p className="text-sm leading-relaxed text-[#5f6368] sm:text-base">
-                Sign up, connect your card for a monthly subscription, link
-                Facebook, Instagram &amp; TikTok, and let our AI Agent handle
-                prompts, ranking hashtags, visuals, and scheduling.
+              <p className="text-sm leading-relaxed text-[#4b5565] sm:text-base">
+                Sign up, link Facebook, Instagram, and TikTok, and manage
+                drafts, hashtags, visuals, and scheduling from one dashboard.
               </p>
             </div>
           </div>
 
-          {/* Interactive SaaS Dashboard Frame */}
-          <div className="mt-10 grid overflow-hidden rounded-[28px] bg-white lg:grid-cols-12">
+          <div className="mt-10 grid overflow-hidden rounded-2xl bg-white lg:grid-cols-12">
             {/* Sidebar */}
-            <div className="bg-[#f8fafc] p-5 lg:col-span-3">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#80868b]">
-                TREVOTEK Social Hub
+            <div className="bg-[#eceff4] p-5 lg:col-span-3">
+              <div className="text-xs font-medium text-[#6b7487]">
+                Trevotek Social Hub
               </div>
               <div className="mt-4 flex flex-col gap-1.5">
                 {[
-                  { id: 'composer', label: 'AI Agent & 1-Click Post' },
-                  { id: 'accounts', label: 'Connect Social Accounts' },
-                  { id: 'billing', label: 'Monthly Card Subscription' },
+                  { id: 'composer', label: 'AI composer & publisher' },
+                  { id: 'accounts', label: 'Connected accounts' },
+                  { id: 'billing', label: 'Monthly subscription' },
                 ].map((tab) => (
                   <button
                     key={tab.id}
                     type="button"
                     onClick={() => setDashTab(tab.id)}
-                    className={`cursor-pointer rounded-xl px-4 py-3 text-left text-xs font-semibold transition-colors sm:text-sm ${
+                    className={`cursor-pointer rounded-lg px-3.5 py-2.5 text-left text-sm font-medium transition-colors duration-150 ${
                       dashTab === tab.id
-                        ? 'bg-[#131314] text-white'
-                        : 'text-[#444746] hover:bg-white'
+                        ? 'bg-[#111827] text-white'
+                        : 'text-[#4b5565] hover:bg-white hover:text-[#111827]'
                     }`}
                   >
                     {tab.label}
@@ -270,11 +265,11 @@ export default function SocialAutomationPage() {
               {dashTab === 'composer' && (
                 <div className="space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-lg font-bold text-[#131314]">
-                      AI Agent Prompt Studio &amp; Scheduler
+                    <h3 className="text-lg font-medium text-[#111827]">
+                      Prompt studio &amp; scheduler
                     </h3>
-                    <span className="rounded-full bg-[#eef2ff] px-3 py-1 text-xs font-semibold text-[#2b4eff]">
-                      1-Click Multi-Publish Ready
+                    <span className="rounded-md bg-[#f5f7fa] px-2.5 py-1 text-xs text-[#4b5565]">
+                      3 channels connected
                     </span>
                   </div>
 
@@ -283,33 +278,35 @@ export default function SocialAutomationPage() {
                       type="text"
                       value={promptText}
                       onChange={(e) => setPromptText(e.target.value)}
-                      placeholder="Enter your post prompt..."
-                      className="flex-1 rounded-xl bg-[#f7f8fa] px-4 py-3 text-sm text-[#131314] outline-none"
+                      placeholder="Describe the post you want to create"
+                      className="h-11 flex-1 rounded-lg bg-[#f5f7fa] px-4 text-sm text-[#111827] outline-none placeholder:text-[#6b7487]"
                     />
                     <button
                       type="button"
                       onClick={handleAiGenerate}
-                      className="cursor-pointer rounded-xl bg-gradient-to-r from-[#2b4eff] to-[#9b2cff] px-5 py-3 text-xs font-semibold text-white"
+                      className="h-11 cursor-pointer rounded-lg bg-[#2b4eff] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1f3ed9]"
                     >
-                      Generate AI Post &amp; Hashtags
+                      Generate draft
                     </button>
                   </div>
 
-                  <div className="grid gap-5 md:grid-cols-12">
-                    <div className="space-y-3 rounded-2xl bg-[#f7f8fa] p-5 md:col-span-7">
-                      <div className="text-xs font-bold uppercase text-[#5f6368]">
-                        Generated Caption &amp; Ranking Hashtags
+                  <div className="grid gap-4 md:grid-cols-12">
+                    <div className="space-y-3 rounded-xl bg-[#f5f7fa] p-5 md:col-span-7">
+                      <div className="text-xs font-medium text-[#6b7487]">
+                        Generated caption &amp; hashtags
                       </div>
-                      <p className="text-sm text-[#131314]">{generatedPost.caption}</p>
-                      <p className="text-xs font-semibold text-[#6d28d9]">
+                      <p className="text-sm leading-relaxed text-[#111827]">
+                        {generatedPost.caption}
+                      </p>
+                      <p className="text-xs font-medium text-[#2b4eff]">
                         {generatedPost.hashtags}
                       </p>
                     </div>
-                    <div className="rounded-2xl bg-[#f7f8fa] p-3 md:col-span-5">
+                    <div className="rounded-xl bg-[#f5f7fa] p-3 md:col-span-5">
                       <img
                         src={serviceUiUxImg}
-                        alt="AI generated social post visual"
-                        className="h-36 w-full rounded-xl object-cover"
+                        alt="Generated social post visual"
+                        className="h-36 w-full rounded-lg object-cover"
                       />
                     </div>
                   </div>
@@ -318,27 +315,27 @@ export default function SocialAutomationPage() {
                     <button
                       type="button"
                       onClick={handleOneClickPublish}
-                      className="cursor-pointer rounded-full bg-[#131314] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#2b2b2e]"
+                      className="h-10 cursor-pointer rounded-lg bg-[#111827] px-5 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#2b4eff]"
                     >
-                      Publish in 1 Click to All
+                      Publish to all connected
                     </button>
                     <input
                       type="datetime-local"
                       value={scheduleDate}
                       onChange={(e) => setScheduleDate(e.target.value)}
-                      className="rounded-full bg-[#f7f8fa] px-4 py-2 text-xs text-[#131314] outline-none"
+                      className="h-10 rounded-lg bg-[#f5f7fa] px-3.5 text-xs text-[#111827] outline-none"
                     />
                     <button
                       type="button"
                       onClick={handleSchedulePost}
-                      className="cursor-pointer rounded-full bg-[#eef2ff] px-5 py-2.5 text-xs font-semibold text-[#2b4eff]"
+                      className="h-10 cursor-pointer rounded-lg bg-[#f5f7fa] px-4 text-xs font-medium text-[#111827] transition-colors duration-150 hover:bg-[#eceff4]"
                     >
-                      Schedule Post
+                      Schedule post
                     </button>
                   </div>
 
                   {publishStatus && (
-                    <div className="rounded-xl bg-emerald-50 px-4 py-3 text-xs font-semibold text-[#047857]">
+                    <div className="rounded-lg bg-[#f5f7fa] px-4 py-3 text-xs font-medium text-[#16a34a]">
                       {publishStatus}
                     </div>
                   )}
@@ -347,26 +344,26 @@ export default function SocialAutomationPage() {
 
               {dashTab === 'accounts' && (
                 <div>
-                  <h3 className="text-lg font-bold text-[#131314]">
+                  <h3 className="text-lg font-medium text-[#111827]">
                     Connect Facebook, Instagram, TikTok &amp; X
                   </h3>
-                  <p className="mt-1 text-sm text-[#5f6368]">
-                    Link your social channels once to publish or schedule from
-                    your TREVOTEK dashboard.
+                  <p className="mt-1 text-sm text-[#4b5565]">
+                    Link your social accounts once to publish or schedule from
+                    your Trevotek dashboard.
                   </p>
-                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
                     {PLATFORMS.map((plat) => {
                       const isLinked = connected[plat.id]
                       return (
                         <div
                           key={plat.id}
-                          className="flex items-center justify-between rounded-2xl bg-[#f7f8fa] p-4"
+                          className="flex items-center justify-between rounded-xl bg-[#f5f7fa] p-4"
                         >
                           <div>
-                            <div className="text-sm font-bold text-[#131314]">
+                            <div className="text-sm font-medium text-[#111827]">
                               {plat.name}
                             </div>
-                            <div className="text-xs text-[#5f6368]">{plat.handle}</div>
+                            <div className="text-xs text-[#6b7487]">{plat.handle}</div>
                           </div>
                           <button
                             type="button"
@@ -376,13 +373,13 @@ export default function SocialAutomationPage() {
                                 [plat.id]: !prev[plat.id],
                               }))
                             }
-                            className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold ${
+                            className={`h-8 cursor-pointer rounded-lg px-3.5 text-xs font-medium transition-colors duration-150 ${
                               isLinked
-                                ? 'bg-emerald-100 text-emerald-800'
-                                : 'bg-[#131314] text-white'
+                                ? 'bg-white text-[#16a34a]'
+                                : 'bg-[#111827] text-white hover:bg-[#2b4eff]'
                             }`}
                           >
-                            {isLinked ? 'Connected ✓' : 'Connect'}
+                            {isLinked ? 'Connected' : 'Connect'}
                           </button>
                         </div>
                       )
@@ -393,8 +390,8 @@ export default function SocialAutomationPage() {
 
               {dashTab === 'billing' && (
                 <div>
-                  <h3 className="text-lg font-bold text-[#131314]">
-                    Sign Up &amp; Connect Card for Monthly Subscription
+                  <h3 className="text-lg font-medium text-[#111827]">
+                    Choose a monthly plan
                   </h3>
                   <div className="mt-4 grid gap-3 sm:grid-cols-3">
                     {PLANS.map((plan) => (
@@ -402,24 +399,26 @@ export default function SocialAutomationPage() {
                         key={plan.id}
                         type="button"
                         onClick={() => setSelectedPlan(plan.id)}
-                        className={`cursor-pointer rounded-2xl p-4 text-left transition-colors ${
+                        className={`cursor-pointer rounded-xl p-4 text-left transition-colors duration-150 ${
                           selectedPlan === plan.id
-                            ? 'bg-gradient-to-r from-[#2b4eff] to-[#9b2cff] text-white'
-                            : 'bg-[#f7f8fa] text-[#131314]'
+                            ? 'bg-[#111827] text-white'
+                            : 'bg-[#f5f7fa] text-[#111827] hover:bg-[#eceff4]'
                         }`}
                       >
-                        <div className="text-sm font-bold">{plan.name}</div>
-                        <div className="mt-1 text-lg font-extrabold">{plan.price}</div>
-                        <div className="mt-1 text-[11px] opacity-85">{plan.posts}</div>
+                        <div className="text-sm font-medium">{plan.name}</div>
+                        <div className="mt-1 text-lg font-medium tabular-nums">
+                          {plan.price}
+                        </div>
+                        <div className="mt-1 text-xs opacity-75">{plan.posts}</div>
                       </button>
                     ))}
                   </div>
 
                   {subscribed ? (
-                    <div className="mt-6 rounded-2xl bg-emerald-50 p-5 text-sm font-semibold text-[#047857]">
+                    <div className="mt-6 rounded-xl bg-[#f5f7fa] p-5 text-sm font-medium text-[#16a34a]">
                       Subscription active on the{' '}
-                      {PLANS.find((p) => p.id === selectedPlan)?.name} plan! Your
-                      dashboard access is unlocked for {cardForm.email}.
+                      {PLANS.find((p) => p.id === selectedPlan)?.name} plan for{' '}
+                      {cardForm.email}.
                     </div>
                   ) : (
                     <form onSubmit={handleSubscribe} className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -430,8 +429,8 @@ export default function SocialAutomationPage() {
                         onChange={(e) =>
                           setCardForm((p) => ({ ...p, email: e.target.value }))
                         }
-                        placeholder="Account Email *"
-                        className="rounded-xl bg-[#f7f8fa] px-4 py-3 text-sm outline-none sm:col-span-2"
+                        placeholder="Account email"
+                        className="h-11 rounded-lg bg-[#f5f7fa] px-4 text-sm outline-none placeholder:text-[#6b7487] sm:col-span-2"
                       />
                       <input
                         type="text"
@@ -440,8 +439,8 @@ export default function SocialAutomationPage() {
                         onChange={(e) =>
                           setCardForm((p) => ({ ...p, cardNumber: e.target.value }))
                         }
-                        placeholder="Card Number (e.g. 4242 •••• •••• 4242) *"
-                        className="rounded-xl bg-[#f7f8fa] px-4 py-3 text-sm outline-none sm:col-span-2"
+                        placeholder="Card number"
+                        className="h-11 rounded-lg bg-[#f5f7fa] px-4 text-sm outline-none placeholder:text-[#6b7487] sm:col-span-2"
                       />
                       <input
                         type="text"
@@ -451,7 +450,7 @@ export default function SocialAutomationPage() {
                           setCardForm((p) => ({ ...p, expiry: e.target.value }))
                         }
                         placeholder="MM / YY"
-                        className="rounded-xl bg-[#f7f8fa] px-4 py-3 text-sm outline-none"
+                        className="h-11 rounded-lg bg-[#f5f7fa] px-4 text-sm outline-none placeholder:text-[#6b7487]"
                       />
                       <input
                         type="text"
@@ -461,13 +460,13 @@ export default function SocialAutomationPage() {
                           setCardForm((p) => ({ ...p, cvc: e.target.value }))
                         }
                         placeholder="CVC"
-                        className="rounded-xl bg-[#f7f8fa] px-4 py-3 text-sm outline-none"
+                        className="h-11 rounded-lg bg-[#f5f7fa] px-4 text-sm outline-none placeholder:text-[#6b7487]"
                       />
                       <button
                         type="submit"
-                        className="cursor-pointer rounded-full bg-[#131314] py-3 text-sm font-semibold text-white hover:bg-[#2b2b2e] sm:col-span-2"
+                        className="h-11 cursor-pointer rounded-lg bg-[#2b4eff] text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1f3ed9] sm:col-span-2"
                       >
-                        Activate Monthly Subscription &amp; Access Dashboard
+                        Activate subscription
                       </button>
                     </form>
                   )}
@@ -476,24 +475,18 @@ export default function SocialAutomationPage() {
             </div>
           </div>
 
-          {/* Trusted Pastel Integration Tiles (Matching Image 2) */}
+          {/* Supported Platforms */}
           <div className="mt-14">
-            <p className="text-center text-xs font-semibold text-[#5f6368]">
-              Supported social platforms &amp; AI publishing channels
+            <p className="text-center text-xs text-[#6b7487]">
+              Supported publishing channels
             </p>
-            <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-5">
-              {[
-                { name: 'Facebook', bg: 'bg-[#EEF2FF]' },
-                { name: 'Instagram', bg: 'bg-[#FCE7F3]' },
-                { name: 'TikTok', bg: 'bg-[#ECFEFF]' },
-                { name: 'YouTube', bg: 'bg-[#FEF2F2]' },
-                { name: 'LinkedIn', bg: 'bg-[#F0FDF4]' },
-              ].map((item) => (
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
+              {['Facebook', 'Instagram', 'TikTok', 'YouTube', 'LinkedIn'].map((name) => (
                 <div
-                  key={item.name}
-                  className={`flex h-20 items-center justify-center rounded-2xl text-sm font-bold text-[#131314] ${item.bg}`}
+                  key={name}
+                  className="flex h-16 items-center justify-center rounded-xl bg-white text-sm font-medium text-[#111827]"
                 >
-                  {item.name}
+                  {name}
                 </div>
               ))}
             </div>
@@ -501,97 +494,99 @@ export default function SocialAutomationPage() {
         </div>
       </section>
 
-      {/* 3. STACKED PASTEL FEATURE ROWS (Matching Image 2 Right Column) */}
+      {/* 3. STACKED FEATURE ROWS */}
       <section className="bg-white py-20">
-        <div className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-8 rounded-3xl bg-[#eefcf5] p-8 sm:p-12 md:grid-cols-12">
+        <div className="mx-auto max-w-6xl space-y-5 px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-8 rounded-2xl bg-[#f5f7fa] p-8 sm:p-10 md:grid-cols-12">
             <div className="md:col-span-7">
-              <h3 className="text-2xl font-bold text-[#131314]">
-                1-Click Cross-Platform Publishing
+              <h3 className="text-2xl font-medium text-[#111827]">
+                Cross-platform publishing in one click
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#444746]">
-                Connect your Facebook, Instagram, and TikTok accounts inside
-                your dashboard and publish campaigns everywhere in one click.
+              <p className="mt-2.5 text-sm leading-relaxed text-[#4b5565]">
+                Connect your Facebook, Instagram, and TikTok accounts once and
+                publish campaigns across every channel together.
               </p>
             </div>
             <div className="md:col-span-5">
               <img
                 src={serviceWebMobileImg}
-                alt="1-Click Cross-Platform Publishing"
-                className="h-44 w-full rounded-2xl object-cover"
+                alt="Cross-platform publishing"
+                className="h-44 w-full rounded-xl object-cover"
               />
             </div>
           </div>
 
-          <div className="grid items-center gap-8 rounded-3xl bg-[#f6f0ff] p-8 sm:p-12 md:grid-cols-12">
+          <div className="grid items-center gap-8 rounded-2xl bg-[#f5f7fa] p-8 sm:p-10 md:grid-cols-12">
             <div className="md:col-span-5">
               <img
                 src={serviceUiUxImg}
-                alt="AI Agent Hashtag and Image Generator"
-                className="h-44 w-full rounded-2xl object-cover"
+                alt="AI hashtag and image generator"
+                className="h-44 w-full rounded-xl object-cover"
               />
             </div>
             <div className="md:col-span-7">
-              <h3 className="text-2xl font-bold text-[#131314]">
-                AI Agent: Ranking Hashtags &amp; Custom Images
+              <h3 className="text-2xl font-medium text-[#111827]">
+                Prompt-driven copy, hashtags, and visuals
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#444746]">
-                Enter a single prompt — our AI Agent writes SEO-optimized copy,
-                picks trending ranking hashtags, and generates studio-grade
-                post visuals.
+              <p className="mt-2.5 text-sm leading-relaxed text-[#4b5565]">
+                Enter a short brief to generate structured captions, targeted
+                hashtags, and matching campaign visuals.
               </p>
             </div>
           </div>
 
-          <div className="grid items-center gap-8 rounded-3xl bg-[#fdf7ed] p-8 sm:p-12 md:grid-cols-12">
+          <div className="grid items-center gap-8 rounded-2xl bg-[#f5f7fa] p-8 sm:p-10 md:grid-cols-12">
             <div className="md:col-span-7">
-              <h3 className="text-2xl font-bold text-[#131314]">
-                Smart Content Calendar &amp; Monthly Card Billing
+              <h3 className="text-2xl font-medium text-[#111827]">
+                Content calendar &amp; predictable monthly billing
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#444746]">
-                Schedule weeks of posts ahead of time and link your card once
-                for automated monthly subscription renewals.
+              <p className="mt-2.5 text-sm leading-relaxed text-[#4b5565]">
+                Queue weeks of posts ahead of time with straightforward monthly
+                renewals and no per-post fees.
               </p>
             </div>
-            <div className="rounded-2xl bg-[#131314] p-6 text-white md:col-span-5">
-              <div className="text-xs text-slate-300">Auto-Renewal Active</div>
-              <div className="mt-2 text-2xl font-extrabold">$29.00 / month</div>
-              <div className="mt-1 text-xs text-emerald-400">
-                ✓ Unlimited AI Posts &amp; Scheduling
+            <div className="rounded-xl bg-[#111827] p-6 text-white md:col-span-5">
+              <div className="text-xs text-white/65">Pro plan</div>
+              <div className="mt-2 text-2xl font-medium tabular-nums">
+                $29.00 / month
+              </div>
+              <div className="mt-1.5 text-xs text-white/80">
+                Unlimited drafts and scheduled posts
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. 24/7 SUPPORT & TESTIMONIAL (Matching Image 2 Bottom) */}
-      <section className="bg-[#fafbfd] py-20">
+      {/* 4. SUPPORT & QUOTE */}
+      <section className="bg-[#f5f7fa] py-20">
         <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold tracking-tight text-[#131314]">
-            We are here 24/7 to help with anything
+          <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#111827]">
+            Direct support when your team needs it
           </h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-3">
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {[
-              { title: 'Email + Chat Support', desc: 'Instant help connecting Facebook, Instagram & TikTok.' },
-              { title: 'AI Prompt Templates', desc: 'Ready-made viral prompts for every industry.' },
-              { title: 'Dedicated Onboarding', desc: 'Guided setup for your monthly subscription team.' },
+              { title: 'Email & chat support', desc: 'Help connecting Facebook, Instagram, and TikTok channels.' },
+              { title: 'Prompt library', desc: 'Structured campaign templates for product launches and updates.' },
+              { title: 'Guided onboarding', desc: 'Hands-on setup for teams migrating their social calendar.' },
             ].map((item) => (
               <div key={item.title} className="rounded-2xl bg-white p-6 text-left">
-                <div className="text-sm font-bold text-[#131314]">{item.title}</div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#5f6368]">
+                <div className="text-sm font-medium text-[#111827]">{item.title}</div>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#4b5565]">
                   {item.desc}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mx-auto mt-10 max-w-2xl rounded-3xl bg-white p-8 text-left">
-            <p className="text-base font-medium leading-relaxed text-[#131314]">
-              &ldquo;TREVOTEK Social AI cut our content workflow from 10 hours a
-              week to 15 minutes. One prompt creates the image, hashtags, and
-              schedules Facebook, Instagram, and TikTok together.&rdquo;
+          <div className="mx-auto mt-8 max-w-2xl rounded-2xl bg-white p-8 text-left">
+            <p className="text-base leading-relaxed text-[#111827]">
+              &ldquo;Trevotek Social AI cut our weekly content scheduling from
+              ten hours to fifteen minutes. One brief produces the visual,
+              hashtags, and scheduled posts across Facebook, Instagram, and
+              TikTok.&rdquo;
             </p>
-            <div className="mt-4 text-xs font-bold text-[#6d28d9]">
+            <div className="mt-4 text-xs font-medium text-[#6b7487]">
               Growth Lead · E-Commerce Brand
             </div>
           </div>

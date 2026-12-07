@@ -1,27 +1,27 @@
 const WORKFLOW_STEPS = [
   {
     step: '01',
-    title: 'Pick a Plan or Request a Quote',
+    title: 'Choose a scope or request a quote',
     description:
-      'Select a transparent TREVOTEK package or submit your WordPress, Shopify, PHP, React, or Mobile App brief.',
+      'Pick a fixed package or submit your WordPress, Shopify, PHP, React, or mobile app requirements.',
   },
   {
     step: '02',
-    title: 'Consultation Within 24 Hours',
+    title: 'Technical review within 24 hours',
     description:
-      'Our solution leads review your brief and respond within 24 business hours with a clear scope and roadmap.',
+      'Our solution leads review your brief and reply within 24 business hours with a clear architecture and timeline.',
   },
   {
     step: '03',
-    title: 'Project Kickoff',
+    title: 'Sprint kickoff',
     description:
-      'Engineering and UI/UX kick off immediately on an agreed timeline, milestone plan, and tech stack.',
+      'Design and engineering begin on an agreed milestone schedule with shared repository access.',
   },
   {
     step: '04',
-    title: 'Design, Refinement & Launch',
+    title: 'QA, optimization, and launch',
     description:
-      'Iterative design and development rounds leading smoothly into SEO optimization, testing, and live launch.',
+      'Iterative review cycles leading into technical SEO checks, performance testing, and production release.',
   },
 ]
 
@@ -30,34 +30,29 @@ export default function ProcessSection() {
     <section id="process" className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="inline-flex items-center rounded-full bg-[#f5f6f8] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#6d28d9]">
-            How It Works
-          </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-[-0.03em] text-[#131314] sm:text-[42px]">
-            Simple, Fast{' '}
-            <span className="bg-gradient-to-r from-[#2b4eff] via-[#6d28d9] to-[#9b2cff] bg-clip-text text-transparent">
-              4-Step Workflow
-            </span>
+          <p className="text-sm font-medium text-[#2b4eff]">Process</p>
+          <h2 className="mt-2 text-3xl font-medium tracking-[-0.03em] text-[#111827] sm:text-[40px]">
+            A structured four-step workflow
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#5f6368] sm:text-base">
-            From your initial brief to final launch, every TREVOTEK project
-            follows a structured, predictable process.
+          <p className="mt-3 text-sm leading-relaxed text-[#4b5565] sm:text-[15px]">
+            From initial brief to production launch, every Trevotek engagement
+            follows clear milestones and direct communication.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {WORKFLOW_STEPS.map((item) => (
             <div
               key={item.step}
-              className="rounded-3xl bg-[#f7f8fa] p-7 transition-transform duration-300 hover:-translate-y-1"
+              className="rounded-2xl bg-[#f5f7fa] p-6"
             >
-              <div className="bg-gradient-to-r from-[#2b4eff] to-[#9b2cff] bg-clip-text text-base font-extrabold text-transparent">
+              <div className="text-xs font-medium tabular-nums text-[#2b4eff]">
                 {item.step}
               </div>
-              <h3 className="mt-4 text-lg font-bold text-[#131314]">
+              <h3 className="mt-4 text-base font-medium text-[#111827]">
                 {item.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#5f6368]">
+              <p className="mt-2 text-sm leading-relaxed text-[#4b5565]">
                 {item.description}
               </p>
             </div>

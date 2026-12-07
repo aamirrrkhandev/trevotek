@@ -5,9 +5,9 @@ import serviceWebMobileImg from '../assets/service-web-mobile.jpg'
 
 const GUARANTEES = [
   {
-    title: 'Global Legal & Compliance',
+    title: 'Global compliance',
     description:
-      'Full compliance with GDPR, international data privacy, and consumer protection laws worldwide.',
+      'Built to meet GDPR, international data privacy, and consumer protection standards worldwide.',
     image: serviceUiUxImg,
     icon: (
       <svg className="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -21,9 +21,9 @@ const GUARANTEES = [
     ),
   },
   {
-    title: '100% IP Ownership',
+    title: '100% IP ownership',
     description:
-      'Clean, thoroughly documented codebases with full IP handover upon milestone completion.',
+      'Clean, documented repositories with full intellectual property handover at every milestone.',
     image: serviceWebMobileImg,
     icon: (
       <svg className="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -33,9 +33,9 @@ const GUARANTEES = [
     ),
   },
   {
-    title: 'Dedicated Sprint Teams',
+    title: 'Dedicated sprint teams',
     description:
-      'Senior product engineers and Dubai-based account leads assigned exclusively to your platform.',
+      'Senior product engineers and global account leads assigned directly to your roadmap.',
     image: serviceDesignSystemImg,
     icon: (
       <svg className="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -45,9 +45,9 @@ const GUARANTEES = [
     ),
   },
   {
-    title: 'Enterprise SLA & 24/7',
+    title: '24/7 SLA & monitoring',
     description:
-      'Continuous monitoring, real-time security patches, and direct WhatsApp VIP channel.',
+      'Continuous uptime monitoring, timely security patches, and direct WhatsApp support.',
     image: heroAgencyImg,
     icon: (
       <svg className="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -60,48 +60,44 @@ const GUARANTEES = [
 
 export default function WhyTrevotek() {
   return (
-    <section id="why-trevotek" className="bg-[#f5f6f8] py-20 sm:py-24">
+    <section id="why-trevotek" className="bg-[#f5f7fa] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <h2 className="text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-[#131314] sm:text-[42px]">
-            Why Worldwide Leaders Choose
-            <br />
-            Trevotek
+          <p className="text-sm font-medium text-[#2b4eff]">Why Trevotek</p>
+          <h2 className="mt-2 text-3xl font-medium leading-[1.12] tracking-[-0.03em] text-[#111827] sm:text-[40px]">
+            Built for long-term reliability
           </h2>
         </div>
 
-        {/* 4-Card Strip (Flat, No Borders, No Shadows, Hover Full-Bleed Image Reveal) */}
+        {/* 4-Card Strip (Flat, No Borders, No Shadows, Calm Image Reveal on Hover) */}
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {GUARANTEES.map((item) => (
             <div
               key={item.title}
-              className="group relative flex min-h-[260px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl bg-white p-6 transition-all duration-300 sm:min-h-[320px]"
+              className="group relative flex min-h-[260px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl bg-white p-6 sm:min-h-[300px]"
             >
-              {/* Hover Background Image + Dark Scrim */}
               <img
                 src={item.image}
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0F18]/90 via-[#0B0F18]/55 to-[#0B0F18]/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0f19]/90 via-[#0b0f19]/55 to-[#0b0f19]/35 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               />
 
-              {/* Top Icon Badge */}
               <div className="relative z-10 flex items-center justify-between">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f5f6f8] text-[#131314] transition-colors duration-300 group-hover:bg-white/15 group-hover:text-white">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#f5f7fa] text-[#111827] transition-colors duration-200 group-hover:bg-white/15 group-hover:text-white">
                   {item.icon}
                 </span>
               </div>
 
-              {/* Bottom Text Box */}
-              <div className="relative z-10 rounded-xl p-2 -m-2 transition-colors duration-300 group-hover:bg-white/10 group-hover:backdrop-blur-md">
-                <h3 className="text-[17px] font-semibold text-[#131314] transition-colors duration-300 group-hover:text-white">
+              <div className="relative z-10">
+                <h3 className="text-base font-medium text-[#111827] transition-colors duration-200 group-hover:text-white">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#5f6368] transition-colors duration-300 group-hover:text-white/85">
+                <p className="mt-2 text-sm leading-relaxed text-[#4b5565] transition-colors duration-200 group-hover:text-white/85">
                   {item.description}
                 </p>
               </div>
