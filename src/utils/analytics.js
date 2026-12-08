@@ -1,5 +1,5 @@
-const GTM_ID = import.meta.env.VITE_GTM_ID?.trim()
-const GA4_ID = import.meta.env.VITE_GA4_MEASUREMENT_ID?.trim()
+const GTM_ID = import.meta.env.VITE_GTM_ID?.trim() || 'GTM-P2G6S2B5'
+const GA4_ID = import.meta.env.VITE_GA4_MEASUREMENT_ID?.trim() || 'G-T4Z6PKLKWS'
 const GSC_TOKEN = import.meta.env.VITE_GSC_VERIFICATION?.trim()
 
 let initialized = false
@@ -20,7 +20,7 @@ export function initAnalytics() {
     gscMeta.content = GSC_TOKEN
   }
 
-  if (GTM_ID) {
+  if (GTM_ID && !document.querySelector(`script[src*="gtm.js?id=${GTM_ID}"]`)) {
     window.dataLayer.push({
       'gtm.start': new Date().getTime(),
       event: 'gtm.js',
@@ -31,7 +31,7 @@ export function initAnalytics() {
     document.head.appendChild(gtmScript)
   }
 
-  if (GA4_ID) {
+  if (GA4_ID && !document.querySelector(`script[src*="gtag/js?id=${GA4_ID}"]`)) {
     const gaScript = document.createElement('script')
     gaScript.async = true
     gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA4_ID)}`
@@ -41,7 +41,7 @@ export function initAnalytics() {
       window.dataLayer.push(arguments)
     }
     window.gtag('js', new Date())
-    window.gtag('config', GA4_ID, { send_page_view: false })
+    window.gtag('config', GA4_ID)
   }
 }
 
@@ -54,7 +54,7 @@ export function trackPageView(path, title) {
     page_title: title,
   })
   if (typeof window.gtag === 'function' && GA4_ID) {
-    window.gtag('event', 'page_view', {
+    window.gtag('config', GA4_ID, {
       page_path: path,
       page_title: title,
     })
