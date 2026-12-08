@@ -1,9 +1,18 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import logoImg from '../assets/logo.png'
 
 export default function Footer({ onNavigate }) {
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
+  const [currentYear, setCurrentYear] = useState(() => new Date().getFullYear())
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const nextYear = new Date().getFullYear()
+      setCurrentYear((prev) => (prev === nextYear ? prev : nextYear))
+    }, 60_000)
+    return () => clearInterval(timer)
+  }, [])
 
   function handleNav(e, path) {
     if (onNavigate) {
@@ -175,8 +184,8 @@ export default function Footer({ onNavigate }) {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-[#111827]/8 pt-8 text-center text-xs text-[#6b7487]">
-          © 2026 Trevotek · All Rights Reserved · Built for Worldwide Market Dominance.
+        <div className="mt-12 border-t border-[#111827]/8 pt-8 text-center text-xs tabular-nums text-[#6b7487]">
+          © {currentYear} Trevotek · All Rights Reserved · Built for Worldwide Market Dominance.
         </div>
       </div>
     </footer>
