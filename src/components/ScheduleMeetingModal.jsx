@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import TurnstileWidget from './TurnstileWidget'
+import { verifyTurnstileToken } from '../utils/turnstile'
 
 const OWNER_EMAIL = 'aamirrr.khan5156@gmail.com'
 
@@ -49,12 +51,24 @@ export default function ScheduleMeetingModal({ open, onClose }) {
   const [email, setEmail] = useState('')
   const [notes, setNotes] = useState('')
   const [calendarUrl, setCalendarUrl] = useState('')
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [verifying, setVerifying] = useState(false)
+  const [formError, setFormError] = useState('')
 
   if (!open) return null
 
-  function handleBook(e) {
+  async function handleBook(e) {
     e.preventDefault()
     if (!name.trim() || !email.trim()) return
+
+    setFormError('')
+    setVerifying(true)
+    const result = await verifyTurnstileToken(turnstileToken)
+    setVerifying(false)
+    if (!result.success) {
+      setFormError(result.error)
+      return
+    }
 
     const url = buildGoogleCalendarUrl({
       dateStr: selectedDate,
@@ -216,11 +230,23 @@ export default function ScheduleMeetingModal({ open, onClose }) {
                 className="h-11 w-full rounded-lg bg-[#f5f7fa] px-4 text-sm text-[#111827] outline-none placeholder:text-[#6b7487]"
               />
 
+              <TurnstileWidget
+                onVerify={(token) => {
+                  setTurnstileToken(token)
+                  setFormError('')
+                }}
+                onExpire={() => setTurnstileToken('')}
+              />
+              {formError && (
+                <p className="text-xs font-medium text-[#dc2626]">{formError}</p>
+              )}
+
               <button
                 type="submit"
-                className="h-11 w-full cursor-pointer rounded-lg bg-[#2b4eff] px-6 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1f3ed9]"
+                disabled={verifying}
+                className="h-11 w-full cursor-pointer rounded-lg bg-[#2b4eff] px-6 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1f3ed9] disabled:opacity-60"
               >
-                Book Google Meet ({selectedSlot.label})
+                {verifying ? 'Verifying...' : `Book Google Meet (${selectedSlot.label})`}
               </button>
             </form>
           )}

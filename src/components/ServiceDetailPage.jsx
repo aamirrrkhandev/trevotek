@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import TurnstileWidget from './TurnstileWidget'
+import { verifyTurnstileToken } from '../utils/turnstile'
 
 export default function ServiceDetailPage({ service, onNavigate }) {
   const [openFaq, setOpenFaq] = useState(0)
@@ -10,10 +12,21 @@ export default function ServiceDetailPage({ service, onNavigate }) {
     details: '',
   })
   const [submitted, setSubmitted] = useState(false)
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [verifying, setVerifying] = useState(false)
+  const [formError, setFormError] = useState('')
 
-  function handleLeadSubmit(e) {
+  async function handleLeadSubmit(e) {
     e.preventDefault()
     if (!lead.name.trim() || !lead.email.trim()) return
+    setFormError('')
+    setVerifying(true)
+    const result = await verifyTurnstileToken(turnstileToken)
+    setVerifying(false)
+    if (!result.success) {
+      setFormError(result.error)
+      return
+    }
     setSubmitted(true)
   }
 
@@ -268,12 +281,25 @@ export default function ServiceDetailPage({ service, onNavigate }) {
                   placeholder={`Describe your ${service.name} goals`}
                   className="rounded-lg bg-white p-4 text-sm text-[#111827] outline-none placeholder:text-[#6b7487] sm:col-span-2"
                 />
+                <div className="sm:col-span-2">
+                  <TurnstileWidget
+                    onVerify={(token) => {
+                      setTurnstileToken(token)
+                      setFormError('')
+                    }}
+                    onExpire={() => setTurnstileToken('')}
+                  />
+                  {formError && (
+                    <p className="mt-2 text-xs font-medium text-[#dc2626]">{formError}</p>
+                  )}
+                </div>
                 <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
                   <button
                     type="submit"
-                    className="h-11 cursor-pointer rounded-lg bg-[#2b4eff] px-6 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1f3ed9]"
+                    disabled={verifying}
+                    className="h-11 cursor-pointer rounded-lg bg-[#2b4eff] px-6 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1f3ed9] disabled:opacity-60"
                   >
-                    Request free proposal →
+                    {verifying ? 'Verifying...' : 'Request free proposal →'}
                   </button>
                   <a
                     href={`https://wa.me/923472373293?text=${encodeURIComponent(`Hi Trevotek, I'm interested in ${service.name}.`)}`}

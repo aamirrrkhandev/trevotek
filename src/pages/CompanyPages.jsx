@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import TurnstileWidget from '../components/TurnstileWidget'
+import { verifyTurnstileToken } from '../utils/turnstile'
 import { PORTFOLIO_ITEMS, PROCESS_PHASES, TESTIMONIALS_LIST } from '../data/pagesData'
 
 export function PortfolioPage({ onOpenModal }) {
@@ -164,10 +166,21 @@ export function ContactUsPage({ onOpenModal }) {
     message: '',
   })
   const [sent, setSent] = useState(false)
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [verifying, setVerifying] = useState(false)
+  const [formError, setFormError] = useState('')
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
     if (!form.name.trim() || !form.email.trim()) return
+    setFormError('')
+    setVerifying(true)
+    const result = await verifyTurnstileToken(turnstileToken)
+    setVerifying(false)
+    if (!result.success) {
+      setFormError(result.error)
+      return
+    }
     setSent(true)
   }
 
@@ -270,11 +283,22 @@ export function ContactUsPage({ onOpenModal }) {
                 />
                 <span>Include mutual NDA protection with this inquiry</span>
               </label>
+              <TurnstileWidget
+                onVerify={(token) => {
+                  setTurnstileToken(token)
+                  setFormError('')
+                }}
+                onExpire={() => setTurnstileToken('')}
+              />
+              {formError && (
+                <p className="text-xs font-medium text-[#dc2626]">{formError}</p>
+              )}
               <button
                 type="submit"
-                className="h-11 cursor-pointer rounded-lg bg-[#2b4eff] px-6 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1f3ed9]"
+                disabled={verifying}
+                className="h-11 cursor-pointer rounded-lg bg-[#2b4eff] px-6 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1f3ed9] disabled:opacity-60"
               >
-                Send proposal request →
+                {verifying ? 'Verifying...' : 'Send proposal request →'}
               </button>
             </form>
           )}

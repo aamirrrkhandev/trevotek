@@ -18,7 +18,8 @@ export default function ProjectEstimator() {
 
           <iframe
             src="https://leads.trevotek.com/free-audit"
-            className="block h-[1180px] w-full rounded-xl border-0 sm:h-[960px] md:h-[720px] lg:h-[680px]"
+            scrolling="no"
+            className="block h-[1080px] w-full overflow-hidden rounded-xl border-0 sm:h-[940px]"
             title="TREVOTEK Free Audit"
             loading="lazy"
           />
