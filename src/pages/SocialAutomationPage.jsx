@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import serviceUiUxImg from '../assets/service-uiux.jpg'
-import serviceWebMobileImg from '../assets/service-web-mobile.jpg'
+import serviceUiUxImg from '../assets/service-uiux.webp'
+import serviceWebMobileImg from '../assets/service-web-mobile.webp'
 
 const PLATFORMS = [
   { id: 'facebook', name: 'Facebook', handle: '@trevotek.official' },

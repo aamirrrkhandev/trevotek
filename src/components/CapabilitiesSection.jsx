@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import serviceDesignSystemImg from '../assets/service-design-system.jpg'
-import serviceUiUxImg from '../assets/service-uiux.jpg'
-import serviceWebMobileImg from '../assets/service-web-mobile.jpg'
+import serviceDesignSystemImg from '../assets/service-design-system.webp'
+import serviceUiUxImg from '../assets/service-uiux.webp'
+import serviceWebMobileImg from '../assets/service-web-mobile.webp'
 import Reveal from './Reveal'
 
 const SERVICES_LIST = [

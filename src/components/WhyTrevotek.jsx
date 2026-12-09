@@ -1,7 +1,7 @@
-import heroAgencyImg from '../assets/hero-agency.jpg'
-import serviceDesignSystemImg from '../assets/service-design-system.jpg'
-import serviceUiUxImg from '../assets/service-uiux.jpg'
-import serviceWebMobileImg from '../assets/service-web-mobile.jpg'
+import heroAgencyImg from '../assets/hero-agency.webp'
+import serviceDesignSystemImg from '../assets/service-design-system.webp'
+import serviceUiUxImg from '../assets/service-uiux.webp'
+import serviceWebMobileImg from '../assets/service-web-mobile.webp'
 
 const GUARANTEES = [
   {
@@ -80,6 +80,8 @@ export default function WhyTrevotek() {
                 src={item.image}
                 alt=""
                 aria-hidden="true"
+                loading="lazy"
+                decoding="async"
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               />
               <div

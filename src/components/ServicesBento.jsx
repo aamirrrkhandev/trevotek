@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import serviceDesignSystemImg from '../assets/service-design-system.jpg'
-import serviceUiUxImg from '../assets/service-uiux.jpg'
-import serviceWebMobileImg from '../assets/service-web-mobile.jpg'
+import serviceDesignSystemImg from '../assets/service-design-system.webp'
+import serviceUiUxImg from '../assets/service-uiux.webp'
+import serviceWebMobileImg from '../assets/service-web-mobile.webp'
 import { SERVICES_CATALOG } from '../data/servicesData'
 
 export default function ServicesBento({ onNavigate }) {
@@ -45,6 +45,8 @@ export default function ServicesBento({ onNavigate }) {
                 <img
                   src={serviceUiUxImg}
                   alt="React and web service development preview"
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-[16/10] w-full object-cover"
                 />
               </div>
@@ -106,6 +108,8 @@ export default function ServicesBento({ onNavigate }) {
                 <img
                   src={serviceWebMobileImg}
                   alt="Shopify and WordPress e-commerce mockup"
+                  loading="lazy"
+                  decoding="async"
                   className="h-36 w-full object-cover object-top"
                 />
               </div>
@@ -123,6 +127,8 @@ export default function ServicesBento({ onNavigate }) {
                   <img
                     src={serviceDesignSystemImg}
                     alt="Mobile App UI and UX design showcase"
+                    loading="lazy"
+                    decoding="async"
                     className="aspect-[16/10] w-full object-cover"
                   />
                 </div>

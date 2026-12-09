@@ -1,8 +1,8 @@
-import serviceBackendImg from '../assets/service-backend.jpg'
-import serviceDesignSystemImg from '../assets/service-design-system.jpg'
-import serviceEcommerceImg from '../assets/service-ecommerce.jpg'
-import serviceUiUxImg from '../assets/service-uiux.jpg'
-import serviceWebMobileImg from '../assets/service-web-mobile.jpg'
+import serviceBackendImg from '../assets/service-backend.webp'
+import serviceDesignSystemImg from '../assets/service-design-system.webp'
+import serviceEcommerceImg from '../assets/service-ecommerce.webp'
+import serviceUiUxImg from '../assets/service-uiux.webp'
+import serviceWebMobileImg from '../assets/service-web-mobile.webp'
 
 export const SERVICES_CATALOG = [
   {

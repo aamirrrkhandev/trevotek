@@ -91,6 +91,8 @@ export default function IndustriesSection({ onOpenModal }) {
               <img
                 src={activeSector.image}
                 alt={activeSector.title}
+                loading="lazy"
+                decoding="async"
                 className="aspect-[16/10] w-full object-cover"
               />
             </div>

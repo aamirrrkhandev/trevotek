@@ -1,4 +1,4 @@
-import realEngineeringImg from '../assets/real-engineering-team.jpg'
+import realEngineeringImg from '../assets/real-engineering-team.webp'
 
 const BOTTOM_FEATURES = [
   {
@@ -82,6 +82,8 @@ export default function Hero() {
                 <img
                   src={realEngineeringImg}
                   alt="Trevotek software engineering team collaborating on product architecture"
+                  fetchPriority="high"
+                  decoding="sync"
                   className="aspect-[16/10] w-full object-cover"
                 />
               </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import realEngineeringImg from '../assets/real-engineering-team.jpg'
-import serviceBackendImg from '../assets/service-backend.jpg'
+import realEngineeringImg from '../assets/real-engineering-team.webp'
+import serviceBackendImg from '../assets/service-backend.webp'
 import {
   INDUSTRY_SECTORS,
   PORTFOLIO_ITEMS,

@@ -1,9 +1,9 @@
-import heroAgencyImg from '../assets/hero-agency.jpg'
-import realEngineeringImg from '../assets/real-engineering-team.jpg'
-import serviceBackendImg from '../assets/service-backend.jpg'
-import serviceDesignSystemImg from '../assets/service-design-system.jpg'
-import serviceUiUxImg from '../assets/service-uiux.jpg'
-import serviceWebMobileImg from '../assets/service-web-mobile.jpg'
+import heroAgencyImg from '../assets/hero-agency.webp'
+import realEngineeringImg from '../assets/real-engineering-team.webp'
+import serviceBackendImg from '../assets/service-backend.webp'
+import serviceDesignSystemImg from '../assets/service-design-system.webp'
+import serviceUiUxImg from '../assets/service-uiux.webp'
+import serviceWebMobileImg from '../assets/service-web-mobile.webp'
 
 export const SOLUTIONS_PART_1 = [
   {

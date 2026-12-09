@@ -1,23 +1,24 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import CaseStudies from './components/CaseStudies'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import Hero from './components/Hero'
-import IndustriesSection from './components/IndustriesSection'
-import PackagesSection from './components/PackagesSection'
-import ProcessSection from './components/ProcessSection'
-import ProjectEstimator from './components/ProjectEstimator'
-import ScheduleMeetingModal from './components/ScheduleMeetingModal'
-import ServicesBento from './components/ServicesBento'
-import SolutionsOverviewSection from './components/SolutionsOverviewSection'
-import TechStackMatrix from './components/TechStackMatrix'
 import TechStackWave from './components/TechStackWave'
 import TrustMarquee from './components/TrustMarquee'
-import WhyTrevotek from './components/WhyTrevotek'
 import { getServiceBySlug } from './data/servicesData'
 import { getSolutionBySlug } from './data/solutions'
 import { useDocumentMeta } from './utils/seoMeta'
+
+const SolutionsOverviewSection = lazy(() => import('./components/SolutionsOverviewSection'))
+const ServicesBento = lazy(() => import('./components/ServicesBento'))
+const IndustriesSection = lazy(() => import('./components/IndustriesSection'))
+const TechStackMatrix = lazy(() => import('./components/TechStackMatrix'))
+const PackagesSection = lazy(() => import('./components/PackagesSection'))
+const ProcessSection = lazy(() => import('./components/ProcessSection'))
+const CaseStudies = lazy(() => import('./components/CaseStudies'))
+const WhyTrevotek = lazy(() => import('./components/WhyTrevotek'))
+const ProjectEstimator = lazy(() => import('./components/ProjectEstimator'))
+const ScheduleMeetingModal = lazy(() => import('./components/ScheduleMeetingModal'))
 
 const CustomSoftwarePage = lazy(() => import('./pages/CustomSoftwarePage'))
 const SocialAutomationPage = lazy(() => import('./pages/SocialAutomationPage'))
@@ -294,10 +295,14 @@ function App() {
       </main>
       <Footer onNavigate={navigate} />
       <FloatingWhatsApp />
-      <ScheduleMeetingModal
-        open={meetingModalOpen}
-        onClose={() => setMeetingModalOpen(false)}
-      />
+      {meetingModalOpen && (
+        <Suspense fallback={null}>
+          <ScheduleMeetingModal
+            open={meetingModalOpen}
+            onClose={() => setMeetingModalOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   )
 }

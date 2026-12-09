@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import realEngineeringImg from '../assets/real-engineering-team.jpg'
-import serviceBackendImg from '../assets/service-backend.jpg'
-import serviceDesignSystemImg from '../assets/service-design-system.jpg'
-import serviceEcommerceImg from '../assets/service-ecommerce.jpg'
-import serviceUiUxImg from '../assets/service-uiux.jpg'
-import serviceWebMobileImg from '../assets/service-web-mobile.jpg'
+import realEngineeringImg from '../assets/real-engineering-team.webp'
+import serviceBackendImg from '../assets/service-backend.webp'
+import serviceDesignSystemImg from '../assets/service-design-system.webp'
+import serviceEcommerceImg from '../assets/service-ecommerce.webp'
+import serviceUiUxImg from '../assets/service-uiux.webp'
+import serviceWebMobileImg from '../assets/service-web-mobile.webp'
 
 const CASE_STUDIES = [
   {
@@ -225,6 +225,8 @@ export default function CaseStudies() {
                     <img
                       src={study.image}
                       alt={`${study.title} showcase`}
+                      loading="lazy"
+                      decoding="async"
                       className="h-44 w-full object-cover"
                     />
                   </div>
