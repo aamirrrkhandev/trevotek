@@ -2,7 +2,7 @@ import { useState } from 'react'
 import TurnstileWidget from './TurnstileWidget'
 import { verifyTurnstileToken } from '../utils/turnstile'
 
-const OWNER_EMAIL = 'aamirrr.khan5156@gmail.com'
+const OWNER_EMAIL = 'info@trevotek.com'
 
 const TIME_SLOTS = [
   { label: '10:00 AM GST', hourUtc: 6, minuteUtc: 0 },
