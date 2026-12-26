@@ -2,7 +2,7 @@ import { useState } from 'react'
 import TurnstileWidget from './TurnstileWidget'
 import { verifyTurnstileToken } from '../utils/turnstile'
 
-const OWNER_EMAIL = 'info@trevotek.com'
+const OWNER_EMAIL = 'trevotek0@gmail.com'
 
 const TIME_SLOTS = [
   { label: '10:00 AM GST', hourUtc: 6, minuteUtc: 0 },
@@ -101,7 +101,7 @@ export default function ScheduleMeetingModal({ open, onClose }) {
           </h3>
           <p className="mt-3 text-sm leading-relaxed text-white/75">
             Book directly on Google Calendar with our lead architect (
-            <span className="text-white">{OWNER_EMAIL}</span>) to scope your
+            TREVOTEK) to scope your
             product, timeline, and engineering pod.
           </p>
 
@@ -109,7 +109,7 @@ export default function ScheduleMeetingModal({ open, onClose }) {
             <div className="rounded-xl bg-white/8 p-3.5">
               <div className="font-medium text-white">Google Calendar sync</div>
               <p className="mt-1">
-                Pre-fills event invite with Google Meet and {OWNER_EMAIL}.
+                Pre-fills event invite with Google Meet.
               </p>
             </div>
             <div className="rounded-xl bg-white/8 p-3.5">
@@ -146,7 +146,7 @@ export default function ScheduleMeetingModal({ open, onClose }) {
                 <strong className="font-medium text-[#111827]">
                   {selectedDate} · {selectedSlot.label}
                 </strong>{' '}
-                with <strong className="font-medium text-[#111827]">{OWNER_EMAIL}</strong> is ready to save.
+                with <strong className="font-medium text-[#111827]">TREVOTEK</strong> is ready to save.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
