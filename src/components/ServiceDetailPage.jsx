@@ -302,7 +302,7 @@ export default function ServiceDetailPage({ service, onNavigate }) {
                     {verifying ? 'Verifying...' : 'Request free proposal →'}
                   </button>
                   <a
-                    href={`https://wa.me/923472373293?text=${encodeURIComponent(`Hi Trevotek, I'm interested in ${service.name}.`)}`}
+                    href={`https://wa.me/923412373293?text=${encodeURIComponent(`Hi Trevotek, I'm interested in ${service.name}.`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex h-11 items-center rounded-lg bg-[#111827] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#16a34a]"

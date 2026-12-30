@@ -1,7 +1,7 @@
 export default function FloatingWhatsApp() {
   return (
     <a
-      href="https://wa.me/923472373293"
+      href="https://wa.me/923412373293"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"

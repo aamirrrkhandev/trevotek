@@ -54,7 +54,7 @@ export function useDocumentMeta({
         name: 'TREVOTEK',
         url: BASE_URL,
         email: 'info@trevotek.com',
-        telephone: '+923472373293',
+        telephone: '+923412373293',
         areaServed: 'Worldwide',
       },
     ]

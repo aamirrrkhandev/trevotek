@@ -22,7 +22,7 @@ export default function CtaSection() {
             </p>
             <div className="mt-8">
               <a
-                href="https://wa.me/923472373293"
+                href="https://wa.me/923412373293"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-full bg-white px-8 py-3.5 text-[15px] font-bold text-[#4F39F6] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#f8fafc]"

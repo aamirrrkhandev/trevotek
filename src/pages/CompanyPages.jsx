@@ -207,7 +207,7 @@ export function ContactUsPage({ onOpenModal }) {
             <div className="rounded-2xl bg-[#f5f7fa] p-6">
               <div className="text-xs font-medium text-[#6b7487]">Direct contact</div>
               <div className="mt-1 text-sm font-medium tabular-nums text-[#111827]">
-                info@trevotek.com · +92 347 2373293
+                info@trevotek.com · +92 341 2373293
               </div>
             </div>
             <button

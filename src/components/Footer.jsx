@@ -176,8 +176,8 @@ export default function Footer({ onNavigate }) {
                 </a>
               </div>
               <div>
-                <a href="tel:+923472373293" className="tabular-nums transition-colors duration-150 hover:text-[#111827]">
-                  +92 347 2373293
+                <a href="tel:+923412373293" className="tabular-nums transition-colors duration-150 hover:text-[#111827]">
+                  +92 341 2373293
                 </a>
               </div>
             </div>
